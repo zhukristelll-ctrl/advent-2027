@@ -4,110 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0d211a">
+<meta name="theme-color" content="#57101c">
 <title>Мастерская подарка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg0:#0d211a;--bg1:#143528;--fir:#2c5c46;--fir-deep:#1b4232;
-  --burg:#7a2438;--burg-deep:#54182a;--pink:#f0c7ce;
-  --gold:#d8ac5e;--gold-deep:#b98a3e;--gold-soft:#e6c987;
-  --cream:#f8eede;--cream-dim:#cdbba6;--ink:#3a1c22;--danger:#e07a6a;--ok:#8fbf9a;
-  --serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
-  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wine:#6f1524;--wine-deep:#57101c;--wine-ink:#430c16;--wine-bright:#8c1f30;
+  --paper:#f7efe1;--cream:#f6eddc;--cream-dim:#d9c8b4;--blush:#e9d6cf;
+  --silver:#c9ccd1;--silver-deep:#9aa0a8;--ok:#5f9a6c;--warn:#b97f37;--danger:#b3402e;
+  --ink:#4a1420;
+  --display:'Playfair Display',Georgia,serif;
+  --script:'Marck Script','Segoe Script',cursive;
+  --body:'PT Serif',Georgia,serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:var(--sans);color:var(--cream);min-height:100vh;
-  background:radial-gradient(1000px 700px at 90% -10%,rgba(122,36,56,.5),transparent 60%),
-  radial-gradient(900px 650px at -10% 110%,rgba(44,92,70,.5),transparent 55%),
-  linear-gradient(160deg,#0d211a,#123128 50%,#2b1220);}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:soft-light;
+body{font-family:var(--body);color:var(--cream);min-height:100vh;
+  background:radial-gradient(1100px 650px at 50% -18%,rgba(140,31,48,.55),transparent 65%),
+  repeating-linear-gradient(90deg,var(--wine) 0 88px,var(--wine-deep) 88px 176px);background-attachment:fixed;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
-::selection{background:var(--burg);color:var(--cream)}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--bg1)}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--burg),var(--burg-deep));border-radius:8px;border:2px solid var(--bg1)}
-::-webkit-scrollbar-thumb:hover{background:var(--gold-deep)}
-html{scrollbar-color:var(--burg) var(--bg1);scrollbar-width:thin}
+::selection{background:var(--wine-bright);color:var(--cream)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--wine-ink)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cream-dim),var(--blush));border-radius:8px;border:2px solid var(--wine-ink)}
+::-webkit-scrollbar-thumb:hover{background:var(--silver)}
+html{scrollbar-color:var(--cream-dim) var(--wine-ink);scrollbar-width:thin}
 button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
 .wrap{max-width:780px;margin:0 auto;padding:2.5rem 1.2rem 4rem;position:relative;z-index:1}
-.overline{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,5vw,2.8rem);margin:.4rem 0 .6rem}
-h1 em{color:var(--gold-soft)}
-.lede{color:var(--cream-dim);font-size:.92rem;line-height:1.6;margin-bottom:2rem}
-.panel{background:rgba(20,53,40,.55);border:1px solid rgba(216,172,94,.22);border-radius:16px;padding:1.4rem;margin-bottom:1.2rem;backdrop-filter:blur(6px)}
-.panel h2{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--gold-soft);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
-.step{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));color:#2a1218;font-family:var(--sans);font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
-label.f{display:block;font-size:.8rem;color:var(--cream-dim);margin:.9rem 0 .35rem;letter-spacing:.04em}
-input[type=text],input[type=url],textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(216,172,94,.35);
-  background:rgba(13,33,26,.65);color:var(--cream);font-size:.92rem;font-family:inherit;transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.hello-line{font-family:var(--script);font-size:1.6rem;color:var(--silver)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.8rem);margin:.1rem 0 .6rem;color:var(--cream)}
+.lede{color:var(--cream-dim);font-size:.92rem;line-height:1.6;margin-bottom:1.8rem;font-style:italic}
+.scallops{--r:8px;--d:16px;
+  background:
+    radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 0 0/var(--d) var(--d) repeat-x,
+    radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 0 100%/var(--d) var(--d) repeat-x,
+    radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 0 0/var(--d) var(--d) repeat-y,
+    radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 100% 0/var(--d) var(--d) repeat-y,
+    linear-gradient(var(--paper),var(--paper)) var(--r) var(--r)/calc(100% - var(--d)) calc(100% - var(--d)) no-repeat;}
+.panel{padding:1.9rem 1.6rem 1.6rem;margin-bottom:1.4rem;color:var(--ink);filter:drop-shadow(0 16px 36px rgba(0,0,0,.4))}
+.panel h2{font-family:var(--display);font-weight:900;font-size:1.2rem;color:var(--wine-deep);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.step{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(160deg,var(--wine-bright),var(--wine-deep));color:var(--cream);font-family:var(--body);font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+label.f{display:block;font-size:.78rem;color:#8a6a72;margin:.9rem 0 .35rem;letter-spacing:.05em}
+input[type=text],input[type=url],textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1.5px solid rgba(111,21,36,.5);
+  background:#fff8ea;color:var(--ink);font-size:.92rem;font-family:var(--body);transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--silver-deep)}
 textarea{min-height:110px;resize:vertical;line-height:1.55}
 .mono{font-family:var(--mono);font-size:.8rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:12px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:600;transition:transform .2s,box-shadow .2s}
-.btn-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));color:#2a1218;box-shadow:0 8px 22px rgba(216,172,94,.25)}
-.btn-gold:hover{transform:translateY(-2px)}
-.btn-gold:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(216,172,94,.45)}
-.btn-ghost:hover{border-color:var(--gold);background:rgba(216,172,94,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:10px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:700;font-family:var(--body);transition:transform .2s,box-shadow .2s}
+.btn-wine{background:linear-gradient(160deg,var(--wine-bright),var(--wine-deep));color:var(--cream);box-shadow:0 8px 22px rgba(67,12,22,.4)}
+.btn-wine:hover{transform:translateY(-2px)}
+.btn-wine:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--wine-deep);border:1.5px solid rgba(111,21,36,.5)}
+.btn-ghost:hover{border-color:var(--wine-deep);background:rgba(111,21,36,.08)}
 .btn-sm{padding:.5rem .9rem;font-size:.8rem}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.msg{font-size:.82rem;margin-top:.6rem;min-height:1.2rem;color:var(--cream-dim)}
+.msg{font-size:.82rem;margin-top:.6rem;min-height:1.2rem;color:#8a6a72}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--danger)}
-.meter{height:6px;border-radius:99px;background:rgba(13,33,26,.8);overflow:hidden;margin-top:.6rem}
+.meter{height:6px;border-radius:99px;background:rgba(111,21,36,.15);overflow:hidden;margin-top:.6rem}
 .meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s;background:var(--danger)}
-.meter i[data-s="2"]{background:#e0b06a}.meter i[data-s="3"]{background:var(--gold)}.meter i[data-s="4"]{background:var(--ok)}
-.hint{font-size:.78rem;color:var(--cream-dim);margin-top:.45rem;line-height:1.5}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.4rem}
-.slot{position:relative;aspect-ratio:1;border:2px dashed rgba(216,172,94,.4);border-radius:14px;overflow:hidden;cursor:pointer;
-  background:rgba(13,33,26,.5);display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-.slot:hover{border-color:var(--gold)}
-.slot.drag{border-color:var(--pink);background:rgba(122,36,56,.3)}
-.slot.has{border-style:solid;border-color:var(--gold-deep)}
+.meter i[data-s="2"]{background:var(--warn)}.meter i[data-s="3"]{background:#a3823c}.meter i[data-s="4"]{background:var(--ok)}
+.hint{font-size:.78rem;color:#8a6a72;margin-top:.45rem;line-height:1.5}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.4rem}
+.slot{position:relative;aspect-ratio:1;border:2px dashed rgba(111,21,36,.5);border-radius:12px;overflow:hidden;cursor:pointer;
+  background:#fff8ea;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.slot:hover{border-color:var(--wine-deep)}
+.slot.drag{border-color:var(--silver-deep);background:var(--blush)}
+.slot.has{border-style:solid;border-color:var(--wine-bright)}
 .slot.err{border-color:var(--danger)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .ph{display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--cream-dim);font-size:.75rem}
-.slot .ph svg{width:26px;height:26px;color:var(--gold)}
-.slot .d{position:absolute;left:6px;bottom:6px;z-index:2;font-size:.66rem;padding:.15rem .5rem;border-radius:99px;background:rgba(13,33,26,.8);border:1px solid rgba(216,172,94,.35);color:var(--gold-soft)}
-.slot .rm{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;border:none;background:rgba(13,33,26,.85);color:var(--cream);font-size:.95rem;line-height:1}
-.slot .rm:hover{background:var(--burg)}
-.check{list-style:none;margin:.8rem 0 1rem;font-size:.85rem;color:var(--cream-dim)}
+.slot .ph{display:flex;flex-direction:column;align-items:center;gap:.4rem;color:#8a6a72;font-size:.75rem}
+.slot .ph svg{width:26px;height:26px;color:var(--wine-bright)}
+.slot .d{position:absolute;left:6px;bottom:6px;z-index:2;font-size:.66rem;padding:.15rem .5rem;border-radius:99px;background:var(--wine-deep);color:var(--cream)}
+.slot .rm{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;border:none;background:var(--wine-deep);color:var(--cream);font-size:.95rem;line-height:1}
+.slot .rm:hover{background:var(--wine-bright)}
+.check{list-style:none;margin:.8rem 0 1rem;font-size:.85rem;color:#8a6a72}
 .check li{padding:.2rem 0}
 .check li.ok{color:var(--ok)}
 #progList{list-style:none;font-size:.85rem;margin:.6rem 0}
-#progList li{display:flex;align-items:center;gap:.6rem;padding:.25rem 0;color:var(--cream-dim)}
-#progList .dot{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid rgba(216,172,94,.4);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
-#progList li.ok{color:var(--cream)}#progList li.ok .dot{background:var(--ok);color:#12291c;border-color:var(--ok)}
-#progList li.bad{color:var(--danger)}#progList li.bad .dot{background:var(--danger);color:#2b1220;border-color:var(--danger)}
-.bar{height:8px;border-radius:99px;background:rgba(13,33,26,.8);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep));transition:width .3s}
-#outputs{border-color:rgba(216,172,94,.6);background:rgba(122,36,56,.18)}
-.warn{list-style:none;font-size:.82rem;color:#eac98f;line-height:1.6;margin:1rem 0;padding:.9rem 1rem;border-radius:12px;background:rgba(224,176,106,.1);border:1px solid rgba(224,176,106,.35)}
-.importrow{margin-bottom:1.6rem;padding:.9rem 1rem;border:1px dashed rgba(216,172,94,.35);border-radius:12px;font-size:.83rem;color:var(--cream-dim)}
-.importrow label{color:var(--gold-soft);text-decoration:underline;cursor:pointer}
+#progList li{display:flex;align-items:center;gap:.6rem;padding:.25rem 0;color:#8a6a72}
+#progList .dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(111,21,36,.4);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+#progList li.ok{color:var(--ink)}#progList li.ok .dot{background:var(--ok);color:#fff;border-color:var(--ok)}
+#progList li.bad{color:var(--danger)}#progList li.bad .dot{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bar{height:8px;border-radius:99px;background:rgba(111,21,36,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine-bright),var(--wine-deep));transition:width .3s}
+#outputs{border:2px solid var(--wine-bright)}
+.warn{list-style:none;font-size:.82rem;color:#7a4a20;line-height:1.6;margin:1rem 0;padding:.9rem 1rem;border-radius:12px;background:rgba(217,160,91,.16);border:1.5px dashed rgba(185,127,55,.6)}
+.importrow{margin-bottom:1.6rem;padding:.9rem 1.1rem;border:1.5px dashed rgba(201,204,209,.5);border-radius:12px;font-size:.83rem;color:var(--cream-dim);background:rgba(67,12,22,.4)}
+.importrow label{color:var(--silver);text-decoration:underline;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:99;padding:.7rem 1.2rem;border-radius:99px;
-  background:rgba(13,33,26,.95);border:1px solid rgba(216,172,94,.5);color:var(--cream);font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+  background:var(--cream);color:var(--wine-deep);border:1.5px solid var(--wine-bright);font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast.bad{border-color:var(--danger);color:var(--danger)}
-footer{margin-top:2.5rem;text-align:center;font-size:.75rem;color:var(--cream-dim);letter-spacing:.1em}
-@media (max-width:520px){.slots{gap:.5rem}}
+footer{margin-top:2.5rem;text-align:center;font-size:.8rem;color:var(--cream-dim)}
+footer .script{font-family:var(--script);font-size:1.3rem;color:var(--silver);display:block;margin-bottom:.3rem}
+@media (max-width:520px){.slots{gap:.5rem}.panel{padding:1.6rem 1.1rem 1.3rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="overline">Секретная страница · только для владельца</p>
-  <h1>Мастерская <em>подарка</em></h1>
-  <p class="lede">Здесь ты собираешь адвент: фото шифруются прямо в твоём браузере, наружу уходят только нечитаемые файлы. Эта страница не содержит секретов — без твоих фото и секретного файла она бесполезна.</p>
+  <p class="hello-line">секретная страница,</p>
+  <h1>Мастерская подарка</h1>
+  <p class="lede">Здесь ты собираешь открытку-адвент: фото шифруются прямо в твоём браузере, наружу уходят только нечитаемые файлы. Эта страница не содержит секретов — без твоих фото и секретного файла она бесполезна.</p>
 
   <div class="importrow">
-    Уже собирал(а) подарок и хочешь заменить фото или тексты?
+    Уже собирала подарок и хочешь заменить фото или тексты?
     <label for="importFile">Загрузи owner-secret.json</label> — ссылка и кодовое слово останутся прежними.
     <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
 
-  <section class="panel">
+  <section class="panel scallops">
     <h2><span class="step">1</span> Адреса</h2>
     <label class="f" for="siteUrl">Адрес сайта на GitHub Pages</label>
     <input type="url" id="siteUrl" placeholder="https://имя.github.io/advent-2027/">
@@ -119,39 +129,39 @@ footer{margin-top:2.5rem;text-align:center;font-size:.75rem;color:var(--cream-di
     <p class="msg" id="testMsg"></p>
   </section>
 
-  <section class="panel">
+  <section class="panel scallops">
     <h2><span class="step">2</span> Кодовое слово</h2>
     <input type="text" id="cw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например: снегирь на ветке рябины">
     <div class="meter"><i id="cwMeterBar" data-s="0"></i></div>
     <p class="hint" id="cwHint">Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel scallops">
     <h2><span class="step">3</span> Тексты</h2>
     <label class="f" for="greet">Приветствие — получатель увидит его после ввода кодового слова</label>
-    <textarea id="greet">С наступающим! Я спрятал(а) здесь девять маленьких моментов — по одному на каждый день новогодних каникул. Заходи каждое утро: с 1 по 9 января ровно в полночь по Москве будет открываться новое окошко. Не спеши — растяни удовольствие.</textarea>
-    <label class="f" for="final">Финальное поздравление — откроется 9 января, когда распакованы все девять окон</label>
-    <textarea id="final">Вот и всё — девять дней, девять кусочков тепла. Пусть весь год будет таким: с маленькими чудесами каждый день. Обнимаю!</textarea>
+    <textarea id="greet">С наступающим, любимый! Я спрятала здесь девять маленьких моментов — по одному на каждый день новогодних каникул. Заходи каждое утро: с 1 по 9 января ровно в полночь по Москве будет открываться новый билет. Не спеши — растяни удовольствие.</textarea>
+    <label class="f" for="final">Финальное поздравление — откроется 9 января, когда распакованы все девять билетов</label>
+    <textarea id="final">Вот и всё — девять дней, девять кусочков тепла. Пусть весь год будет таким: с маленькими чудесами каждый день. Люблю тебя!</textarea>
   </section>
 
-  <section class="panel">
+  <section class="panel scallops">
     <h2><span class="step">4</span> Девять фотографий</h2>
     <p class="hint" style="margin:0 0 .6rem">Нажми на окошко или перетащи фото. День 1 откроется 1 января, день 9 — 9 января. Фото автоматически сжимаются и шифруются.</p>
     <div class="slots" id="slots"></div>
     <p class="msg" id="slotMsg"></p>
   </section>
 
-  <section class="panel">
+  <section class="panel scallops">
     <h2><span class="step">5</span> Сборка</h2>
     <ul class="check" id="genChecklist"></ul>
-    <button class="btn btn-gold" id="genBtn" disabled>Собрать подарок</button>
+    <button class="btn btn-wine" id="genBtn" disabled>Собрать подарок</button>
     <div id="progress" hidden style="margin-top:1rem">
       <ul id="progList"></ul>
       <div class="bar"><i id="progBar"></i></div>
     </div>
   </section>
 
-  <section class="panel" id="outputs" hidden>
+  <section class="panel scallops" id="outputs" hidden>
     <h2>🎁 Подарок собран</h2>
     <label class="f">Ссылка для получателя (в ней — секрет, не сокращай и не публикуй)</label>
     <div class="row"><input type="text" id="outLink" class="mono" readonly style="flex:1;min-width:220px"><button class="btn btn-ghost btn-sm" id="copyLink">Копировать</button></div>
@@ -163,12 +173,12 @@ footer{margin-top:2.5rem;text-align:center;font-size:.75rem;color:var(--cream-di
       <li>⚠ Кодовое слово сообщи получателю голосом или в другом мессенджере — не вместе со ссылкой.</li>
     </ul>
     <div class="row">
-      <button class="btn btn-gold" id="dlZip">↓ Скачать ZIP для сайта</button>
+      <button class="btn btn-wine" id="dlZip">↓ Скачать ZIP для сайта</button>
       <button class="btn btn-ghost" id="dlSecret">↓ Секретный файл отдельно</button>
     </div>
   </section>
 
-  <footer>✦ мастерская адвента · всё шифруется локально ✦</footer>
+  <footer><span class="script">с любовью · мастерская адвента</span>всё шифруется локально, в твоём браузере</footer>
 </div>
 <div id="toast" role="status"></div>
 
@@ -221,7 +231,6 @@ async function compress(file){
   if(!blob)throw new Error('encode fail');
   return new Uint8Array(await blob.arrayBuffer());
 }
-/* ZIP без сжатия (шифрованные данные не сжимаются) */
 function crc32(u8){
   let t=crc32.t;
   if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}
@@ -345,7 +354,7 @@ Variables and Secrets → измени значение секрета SEED_SECR
 (Add file → Upload files, перетащи папку assets целиком). Дождись обновления Pages (~1 мин).
 
 ШАГ 6. Проверка: открой ссылку из link.txt в режиме инкогнито, введи кодовое слово.
-До 1 января все окна закрыты с обратным отсчётом — это правильно.
+До 1 января все билеты закрыты с обратным отсчётом — это правильно.
 
 ШАГ 7. Отправь ссылку получателю. Кодовое слово — голосом или в другом мессенджере.
 
