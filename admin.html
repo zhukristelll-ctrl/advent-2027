@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d211a">
+<title>Мастерская подарка</title>
+<style>
+:root{
+  --bg0:#0d211a;--bg1:#143528;--fir:#2c5c46;--fir-deep:#1b4232;
+  --burg:#7a2438;--burg-deep:#54182a;--pink:#f0c7ce;
+  --gold:#d8ac5e;--gold-deep:#b98a3e;--gold-soft:#e6c987;
+  --cream:#f8eede;--cream-dim:#cdbba6;--ink:#3a1c22;--danger:#e07a6a;--ok:#8fbf9a;
+  --serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--sans);color:var(--cream);min-height:100vh;
+  background:radial-gradient(1000px 700px at 90% -10%,rgba(122,36,56,.5),transparent 60%),
+  radial-gradient(900px 650px at -10% 110%,rgba(44,92,70,.5),transparent 55%),
+  linear-gradient(160deg,#0d211a,#123128 50%,#2b1220);}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+::selection{background:var(--burg);color:var(--cream)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--burg),var(--burg-deep));border-radius:8px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-deep)}
+html{scrollbar-color:var(--burg) var(--bg1);scrollbar-width:thin}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:2.5rem 1.2rem 4rem;position:relative;z-index:1}
+.overline{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,5vw,2.8rem);margin:.4rem 0 .6rem}
+h1 em{color:var(--gold-soft)}
+.lede{color:var(--cream-dim);font-size:.92rem;line-height:1.6;margin-bottom:2rem}
+.panel{background:rgba(20,53,40,.55);border:1px solid rgba(216,172,94,.22);border-radius:16px;padding:1.4rem;margin-bottom:1.2rem;backdrop-filter:blur(6px)}
+.panel h2{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--gold-soft);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.step{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));color:#2a1218;font-family:var(--sans);font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+label.f{display:block;font-size:.8rem;color:var(--cream-dim);margin:.9rem 0 .35rem;letter-spacing:.04em}
+input[type=text],input[type=url],textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(216,172,94,.35);
+  background:rgba(13,33,26,.65);color:var(--cream);font-size:.92rem;font-family:inherit;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+.mono{font-family:var(--mono);font-size:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:12px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));color:#2a1218;box-shadow:0 8px 22px rgba(216,172,94,.25)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-gold:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(216,172,94,.45)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(216,172,94,.1)}
+.btn-sm{padding:.5rem .9rem;font-size:.8rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.msg{font-size:.82rem;margin-top:.6rem;min-height:1.2rem;color:var(--cream-dim)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--danger)}
+.meter{height:6px;border-radius:99px;background:rgba(13,33,26,.8);overflow:hidden;margin-top:.6rem}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s;background:var(--danger)}
+.meter i[data-s="2"]{background:#e0b06a}.meter i[data-s="3"]{background:var(--gold)}.meter i[data-s="4"]{background:var(--ok)}
+.hint{font-size:.78rem;color:var(--cream-dim);margin-top:.45rem;line-height:1.5}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.4rem}
+.slot{position:relative;aspect-ratio:1;border:2px dashed rgba(216,172,94,.4);border-radius:14px;overflow:hidden;cursor:pointer;
+  background:rgba(13,33,26,.5);display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.slot:hover{border-color:var(--gold)}
+.slot.drag{border-color:var(--pink);background:rgba(122,36,56,.3)}
+.slot.has{border-style:solid;border-color:var(--gold-deep)}
+.slot.err{border-color:var(--danger)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .ph{display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--cream-dim);font-size:.75rem}
+.slot .ph svg{width:26px;height:26px;color:var(--gold)}
+.slot .d{position:absolute;left:6px;bottom:6px;z-index:2;font-size:.66rem;padding:.15rem .5rem;border-radius:99px;background:rgba(13,33,26,.8);border:1px solid rgba(216,172,94,.35);color:var(--gold-soft)}
+.slot .rm{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;border:none;background:rgba(13,33,26,.85);color:var(--cream);font-size:.95rem;line-height:1}
+.slot .rm:hover{background:var(--burg)}
+.check{list-style:none;margin:.8rem 0 1rem;font-size:.85rem;color:var(--cream-dim)}
+.check li{padding:.2rem 0}
+.check li.ok{color:var(--ok)}
+#progList{list-style:none;font-size:.85rem;margin:.6rem 0}
+#progList li{display:flex;align-items:center;gap:.6rem;padding:.25rem 0;color:var(--cream-dim)}
+#progList .dot{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid rgba(216,172,94,.4);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+#progList li.ok{color:var(--cream)}#progList li.ok .dot{background:var(--ok);color:#12291c;border-color:var(--ok)}
+#progList li.bad{color:var(--danger)}#progList li.bad .dot{background:var(--danger);color:#2b1220;border-color:var(--danger)}
+.bar{height:8px;border-radius:99px;background:rgba(13,33,26,.8);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep));transition:width .3s}
+#outputs{border-color:rgba(216,172,94,.6);background:rgba(122,36,56,.18)}
+.warn{list-style:none;font-size:.82rem;color:#eac98f;line-height:1.6;margin:1rem 0;padding:.9rem 1rem;border-radius:12px;background:rgba(224,176,106,.1);border:1px solid rgba(224,176,106,.35)}
+.importrow{margin-bottom:1.6rem;padding:.9rem 1rem;border:1px dashed rgba(216,172,94,.35);border-radius:12px;font-size:.83rem;color:var(--cream-dim)}
+.importrow label{color:var(--gold-soft);text-decoration:underline;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:99;padding:.7rem 1.2rem;border-radius:99px;
+  background:rgba(13,33,26,.95);border:1px solid rgba(216,172,94,.5);color:var(--cream);font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.bad{border-color:var(--danger);color:var(--danger)}
+footer{margin-top:2.5rem;text-align:center;font-size:.75rem;color:var(--cream-dim);letter-spacing:.1em}
+@media (max-width:520px){.slots{gap:.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="overline">Секретная страница · только для владельца</p>
+  <h1>Мастерская <em>подарка</em></h1>
+  <p class="lede">Здесь ты собираешь адвент: фото шифруются прямо в твоём браузере, наружу уходят только нечитаемые файлы. Эта страница не содержит секретов — без твоих фото и секретного файла она бесполезна.</p>
+
+  <div class="importrow">
+    Уже собирал(а) подарок и хочешь заменить фото или тексты?
+    <label for="importFile">Загрузи owner-secret.json</label> — ссылка и кодовое слово останутся прежними.
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+
+  <section class="panel">
+    <h2><span class="step">1</span> Адреса</h2>
+    <label class="f" for="siteUrl">Адрес сайта на GitHub Pages</label>
+    <input type="url" id="siteUrl" placeholder="https://имя.github.io/advent-2027/">
+    <label class="f" for="workerUrl">Адрес хранилища времени (Cloudflare Worker)</label>
+    <div class="row">
+      <input type="url" id="workerUrl" class="mono" placeholder="https://advent-time.имя.workers.dev" style="flex:1;min-width:220px">
+      <button class="btn btn-ghost btn-sm" id="testWorker" type="button">Проверить</button>
+    </div>
+    <p class="msg" id="testMsg"></p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">2</span> Кодовое слово</h2>
+    <input type="text" id="cw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например: снегирь на ветке рябины">
+    <div class="meter"><i id="cwMeterBar" data-s="0"></i></div>
+    <p class="hint" id="cwHint">Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">3</span> Тексты</h2>
+    <label class="f" for="greet">Приветствие — получатель увидит его после ввода кодового слова</label>
+    <textarea id="greet">С наступающим! Я спрятал(а) здесь девять маленьких моментов — по одному на каждый день новогодних каникул. Заходи каждое утро: с 1 по 9 января ровно в полночь по Москве будет открываться новое окошко. Не спеши — растяни удовольствие.</textarea>
+    <label class="f" for="final">Финальное поздравление — откроется 9 января, когда распакованы все девять окон</label>
+    <textarea id="final">Вот и всё — девять дней, девять кусочков тепла. Пусть весь год будет таким: с маленькими чудесами каждый день. Обнимаю!</textarea>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">4</span> Девять фотографий</h2>
+    <p class="hint" style="margin:0 0 .6rem">Нажми на окошко или перетащи фото. День 1 откроется 1 января, день 9 — 9 января. Фото автоматически сжимаются и шифруются.</p>
+    <div class="slots" id="slots"></div>
+    <p class="msg" id="slotMsg"></p>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">5</span> Сборка</h2>
+    <ul class="check" id="genChecklist"></ul>
+    <button class="btn btn-gold" id="genBtn" disabled>Собрать подарок</button>
+    <div id="progress" hidden style="margin-top:1rem">
+      <ul id="progList"></ul>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+  </section>
+
+  <section class="panel" id="outputs" hidden>
+    <h2>🎁 Подарок собран</h2>
+    <label class="f">Ссылка для получателя (в ней — секрет, не сокращай и не публикуй)</label>
+    <div class="row"><input type="text" id="outLink" class="mono" readonly style="flex:1;min-width:220px"><button class="btn btn-ghost btn-sm" id="copyLink">Копировать</button></div>
+    <label class="f">SEED_SECRET — вставь в настройки воркера (шаг 4 инструкции), заменив временные нули</label>
+    <div class="row"><input type="text" id="outSecret" class="mono" readonly style="flex:1;min-width:220px"><button class="btn btn-ghost btn-sm" id="copySecret">Копировать</button></div>
+    <ul class="warn">
+      <li>⚠ link.txt и owner-secret.json из ZIP — секретные. НЕ загружай их в репозиторий, храни отдельно.</li>
+      <li>⚠ В репозиторий идёт только папка assets (и worker.js для порядка).</li>
+      <li>⚠ Кодовое слово сообщи получателю голосом или в другом мессенджере — не вместе со ссылкой.</li>
+    </ul>
+    <div class="row">
+      <button class="btn btn-gold" id="dlZip">↓ Скачать ZIP для сайта</button>
+      <button class="btn btn-ghost" id="dlSecret">↓ Секретный файл отдельно</button>
+    </div>
+  </section>
+
+  <footer>✦ мастерская адвента · всё шифруется локально ✦</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const te=new TextEncoder(),td=new TextDecoder();
+function u8ToB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+const b64uEnc=u8=>u8ToB64(u8).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64uDec=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));const u8=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u8[i]=b.charCodeAt(i);return u8;};
+const u8ToHex=u8=>Array.from(u8).map(b=>b.toString(16).padStart(2,'0')).join('');
+const hexToU8=h=>new Uint8Array(h.match(/.{2}/g).map(x=>parseInt(x,16)));
+const normW=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+const unlockAt=d=>Date.UTC(2027,0,d)-3*3600*1000;
+async function hkdf(ikm,salt,info){
+  const k=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info:te.encode('advent2027:'+info)},k,256));
+}
+async function masterFrom(R,W,iter){
+  const pk=await crypto.subtle.importKey('raw',te.encode(normW(W)),'PBKDF2',false,['deriveBits']);
+  const p=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:R,iterations:iter},pk,256));
+  return hkdf(p,R,'master');
+}
+async function verifyHex(M,R){
+  const kv=await hkdf(M,R,'verify');
+  const hk=await crypto.subtle.importKey('raw',kv,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return u8ToHex(new Uint8Array(await crypto.subtle.sign('HMAC',hk,te.encode('advent2027:check'))));
+}
+async function aesEnc(key,data,aad){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,data));
+  const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return out;
+}
+async function compress(file){
+  let bmp=null;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}
+  catch(e){try{bmp=await createImageBitmap(file);}catch(e2){bmp=null;}}
+  if(!bmp){
+    bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('bad image'));i.src=URL.createObjectURL(file);});
+  }
+  const iw=bmp.width||bmp.naturalWidth,ih=bmp.height||bmp.naturalHeight;
+  if(!iw||!ih)throw new Error('bad image');
+  const sc=Math.min(1,1800/Math.max(iw,ih));
+  const w=Math.max(1,Math.round(iw*sc)),h=Math.max(1,Math.round(ih*sc));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(bmp,0,0,w,h);
+  if(bmp.close)bmp.close();
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.86));
+  if(!blob)throw new Error('encode fail');
+  return new Uint8Array(await blob.arrayBuffer());
+}
+/* ZIP без сжатия (шифрованные данные не сжимаются) */
+function crc32(u8){
+  let t=crc32.t;
+  if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}
+  let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=t[(c^u8[i])&255]^(c>>>8);
+  return (c^0xFFFFFFFF)>>>0;
+}
+function zip(files){
+  const chunks=[],central=[];let offset=0;
+  for(const f of files){
+    const name=te.encode(f.name),crc=crc32(f.data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);
+    lh.setUint16(8,0,true);lh.setUint32(14,crc,true);
+    lh.setUint32(18,f.data.length,true);lh.setUint32(22,f.data.length,true);
+    lh.setUint16(26,name.length,true);
+    chunks.push(new Uint8Array(lh.buffer),name,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,f.data.length,true);ch.setUint32(24,f.data.length,true);
+    ch.setUint16(28,name.length,true);ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+f.data.length;
+  }
+  let csize=0;for(const c of central)csize+=c.length;
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,csize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:'application/zip'});
+}
+function dl(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+let toastT=null;
+function toastAdm(msg,bad){
+  const t=$('#toast');t.textContent=msg;t.classList.toggle('bad',!!bad);t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),4200);
+}
+function normUrl(v){
+  try{const u=new URL(v.trim());if(!/^https?:$/.test(u.protocol))return null;
+    return (u.origin+u.pathname).replace(/\/+$/,'');}catch(e){return null;}
+}
+
+const WORKER_SRC=`// Хранилище времени адвент-календаря (Cloudflare Worker).
+// Выдаёт «семена» дней строго после 00:00 по Москве. Фотографий не видит.
+const DAYS = 9;
+const MSK_OFFSET = 3 * 60 * 60 * 1000;
+const unlockAt = d => Date.UTC(2027, 0, d) - MSK_OFFSET;
+const te = new TextEncoder();
+const hexToU8 = h => new Uint8Array(h.match(/.{2}/g).map(x => parseInt(x, 16)));
+const u8ToHex = u8 => Array.from(u8).map(b => b.toString(16).padStart(2, '0')).join('');
+
+async function daySeed(secretHex, d) {
+  const key = await crypto.subtle.importKey('raw', hexToU8(secretHex), 'HKDF', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'HKDF', hash: 'SHA-256', salt: te.encode('advent2027:salt'), info: te.encode('advent2027:seed:' + d) },
+    key, 256);
+  return u8ToHex(new Uint8Array(bits));
+}
+const json = (obj, status, extra) => new Response(JSON.stringify(obj), {
+  status, headers: Object.assign({
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': '*'
+  }, extra || {})
+});
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\\/+$/, '');
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
+      'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': '*' } });
+    if (request.method !== 'GET') return json({ error: 'method' }, 405);
+    if (path === '' || path === '/status') {
+      const now = Date.now();
+      return json({
+        now,
+        secretSet: /^[0-9a-fA-F]{64}$/.test(env.SEED_SECRET || ''),
+        days: Array.from({ length: DAYS }, (_, i) => ({
+          day: i + 1, unlockAt: unlockAt(i + 1), released: now >= unlockAt(i + 1)
+        }))
+      }, 200, { 'Cache-Control': 'no-store' });
+    }
+    if (path === '/seed') {
+      const d = parseInt(url.searchParams.get('day') || '', 10);
+      if (!(d >= 1 && d <= DAYS)) return json({ error: 'bad-day' }, 400);
+      if (!/^[0-9a-fA-F]{64}$/.test(env.SEED_SECRET || '')) return json({ error: 'secret-not-set' }, 500);
+      const now = Date.now();
+      if (now < unlockAt(d)) return json({ locked: true, day: d, unlockAt: unlockAt(d) }, 423, { 'Cache-Control': 'no-store' });
+      return json({ day: d, seed: await daySeed(env.SEED_SECRET, d) }, 200, { 'Cache-Control': 'public, max-age=31536000, immutable' });
+    }
+    return json({ error: 'not-found' }, 404);
+  }
+};
+`;
+
+const INSTR=`АДВЕНТ-КАЛЕНДАРЬ «РАСПАКУЙ СВОЙ ПОДАРОК» — ИНСТРУКЦИЯ
+=====================================================
+
+ШАГ 1. GitHub: создай публичный репозиторий (например advent-2027).
+Загрузи в него index.html и admin.html (Add file → Upload files).
+Settings → Pages → Source: Deploy from a branch → Branch: main, папка / (root) → Save.
+Через минуту сайт откроется по адресу https://ИМЯ.github.io/advent-2027/
+
+ШАГ 2. Cloudflare: зайди на dash.cloudflare.com (бесплатная регистрация) →
+Workers & Pages → Create → Worker → имя advent-time → Deploy → Edit code:
+удали пример, вставь worker.js из этого ZIP → Deploy.
+Settings → Variables and Secrets → Add → тип Secret, имя SEED_SECRET,
+значение — 64 нуля (временно). Скопируй адрес воркера (https://advent-time.ИМЯ.workers.dev).
+
+ШАГ 3. Открой https://ИМЯ.github.io/advent-2027/admin.html
+Вставь адрес сайта и адрес воркера, придумай кодовое слово (3+ слов),
+проверь тексты, выбери 9 фото → «Собрать подарок».
+
+ШАГ 4. Скопируй SEED_SECRET из результата сборки → Cloudflare → Settings →
+Variables and Secrets → измени значение секрета SEED_SECRET на него → Deploy.
+
+ШАГ 5. Скачай ZIP, распакуй. В репозиторий GitHub загрузи ТОЛЬКО папку assets
+(Add file → Upload files, перетащи папку assets целиком). Дождись обновления Pages (~1 мин).
+
+ШАГ 6. Проверка: открой ссылку из link.txt в режиме инкогнито, введи кодовое слово.
+До 1 января все окна закрыты с обратным отсчётом — это правильно.
+
+ШАГ 7. Отправь ссылку получателю. Кодовое слово — голосом или в другом мессенджере.
+
+ВАЖНО:
+— link.txt и owner-secret.json СЕКРЕТНЫЕ: не загружай их в репозиторий, храни отдельно.
+— Не прогоняй ссылку через сокращатели — они увидят секрет.
+— Публичный репозиторий безопасен: фото лежат зашифрованными (AES-256-GCM).
+— Чтобы заменить фото/тексты позже: открой admin.html, загрузи owner-secret.json,
+  выбери фото заново, собери, загрузи новые файлы assets в репозиторий. Ссылка не изменится.
+— После 9 января календарь остаётся открытым навсегда.
+`;
+
+const files9=new Array(9).fill(null);
+let imported=null;
+
+function slotInit(){
+  const wrap=$('#slots');
+  for(let d=1;d<=9;d++){
+    const el=document.createElement('div');
+    el.className='slot';el.tabIndex=0;el.dataset.day=d;
+    el.setAttribute('role','button');el.setAttribute('aria-label','Выбрать фото для дня '+d);
+    el.innerHTML='<input type="file" accept="image/*" hidden>'+
+      '<span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg><span>День '+d+'</span></span>'+
+      '<img alt="" hidden><span class="d">'+d+' янв</span><button class="rm" hidden aria-label="Убрать фото" type="button">×</button>';
+    const inp=el.querySelector('input'),img=el.querySelector('img'),rm=el.querySelector('.rm'),ph=el.querySelector('.ph');
+    function setFile(f){
+      if(!f)return;
+      if(!/^image\//.test(f.type)){el.classList.add('err');$('#slotMsg').textContent='День '+d+': нужен файл-картинка (JPG/PNG).';$('#slotMsg').className='msg bad';return;}
+      files9[d-1]=f;img.src=URL.createObjectURL(f);img.hidden=false;ph.hidden=true;rm.hidden=false;
+      el.classList.add('has');el.classList.remove('err');$('#slotMsg').textContent='';refresh();
+    }
+    el.addEventListener('click',e=>{if(e.target!==rm)inp.click();});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
+    inp.addEventListener('change',()=>setFile(inp.files[0]));
+    rm.addEventListener('click',e=>{e.stopPropagation();files9[d-1]=null;img.hidden=true;img.removeAttribute('src');ph.hidden=false;rm.hidden=true;el.classList.remove('has');inp.value='';refresh();});
+    el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag');});
+    el.addEventListener('dragleave',()=>el.classList.remove('drag'));
+    el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag');setFile(e.dataTransfer.files[0]);});
+    wrap.appendChild(el);
+  }
+}
+function strength(w){
+  const words=w.trim().split(/\s+/).filter(Boolean).length,len=w.trim().length;
+  let score=0;
+  if(len>=4)score=1;
+  if(len>=8&&words>=2)score=2;
+  if(words>=3&&len>=12)score=3;
+  if(words>=4&&len>=18)score=4;
+  return score;
+}
+function meter(){
+  const s=strength($('#cw').value),bar=$('#cwMeterBar');
+  bar.style.width=(s/4*100)+'%';bar.dataset.s=s;
+  $('#cwHint').textContent=['Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.',
+    'Слабое: добавь ещё пару слов.','Среднее: лучше 3+ слова.','Хорошее кодовое слово.','Отличное кодовое слово.'][s];
+}
+function refresh(){
+  const site=normUrl($('#siteUrl').value),worker=normUrl($('#workerUrl').value),
+    w=$('#cw').value.trim(),n=files9.filter(Boolean).length,
+    g=$('#greet').value.trim(),f=$('#final').value.trim();
+  const items=[[!!site,'Адрес сайта'],[!!worker,'Хранилище времени'],[w.length>=4,'Кодовое слово (от 4 символов)'],[!!g&&!!f,'Оба текста'],[n===9,'Фото: '+n+' из 9']];
+  $('#genChecklist').innerHTML=items.map(([ok,t])=>'<li class="'+(ok?'ok':'')+'">'+(ok?'✓':'○')+' '+t+'</li>').join('');
+  $('#genBtn').disabled=!items.every(i=>i[0]);
+}
+['siteUrl','workerUrl','cw','greet','final'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='cw')meter();refresh();}));
+
+$('#testWorker').addEventListener('click',async()=>{
+  const u=normUrl($('#workerUrl').value),m=$('#testMsg');
+  if(!u){m.textContent='Сначала вставь адрес хранилища времени.';m.className='msg bad';return;}
+  m.textContent='Проверяю…';m.className='msg';
+  try{
+    const r=await fetch(u+'/status',{cache:'no-store'});const j=await r.json();
+    m.textContent=j.secretSet?'На связи ✓ Секрет задан.':'На связи ✓, но SEED_SECRET ещё не задан или временный (шаг 4).';
+    m.className='msg ok';
+  }catch(e){m.textContent='Не отвечает. Проверь адрес и что воркер задеплоен.';m.className='msg bad';}
+});
+
+$('#importFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!j.R||!j.S||!j.W)throw 0;
+    imported=j;
+    if(j.siteUrl)$('#siteUrl').value=j.siteUrl;
+    if(j.worker)$('#workerUrl').value=j.worker;
+    $('#cw').value=j.W;
+    if(j.greeting)$('#greet').value=j.greeting;
+    if(j.final)$('#final').value=j.final;
+    meter();refresh();
+    toastAdm('Настройки загружены. Выбери 9 фото заново — ссылка и слово останутся прежними.');
+  }catch(_){toastAdm('Это не секретный файл владельца.',true);}
+  e.target.value='';
+});
+
+$('#genBtn').addEventListener('click',async()=>{
+  const site=normUrl($('#siteUrl').value),worker=normUrl($('#workerUrl').value),
+    W=$('#cw').value,greet=$('#greet').value.trim(),fin=$('#final').value.trim();
+  if(!site||!worker||W.trim().length<4||files9.some(f=>!f)||!greet||!fin){refresh();return;}
+  const btn=$('#genBtn');btn.disabled=true;btn.textContent='Собираю подарок…';
+  $('#progress').hidden=false;$('#progBar').style.width='0';
+  const list=$('#progList');list.innerHTML='';
+  const row=label=>{const li=document.createElement('li');li.innerHTML='<span class="dot"></span><span>'+label+'</span>';list.appendChild(li);return li;};
+  const done=(li,ok)=>{li.classList.add(ok?'ok':'bad');li.querySelector('.dot').textContent=ok?'✓':'×';};
+  try{
+    const R=imported?b64uDec(imported.R):crypto.getRandomValues(new Uint8Array(32));
+    const Sec=imported?hexToU8(imported.S):crypto.getRandomValues(new Uint8Array(32));
+    const iter=600000;
+    const rKeys=row('Готовлю ключи и кодовое слово');
+    const M=await masterFrom(R,W,iter);
+    const verify=await verifyHex(M,R);
+    const kt=await hkdf(M,R,'texts');
+    const textsEnc=await aesEnc(kt,te.encode(JSON.stringify({greeting:greet,final:fin})),te.encode('advent2027:texts'));
+    done(rKeys,true);
+    const encs=[];
+    for(let d=1;d<=9;d++){
+      const li=row('День '+d+': сжимаю и шифрую фото');
+      try{
+        const jpg=await compress(files9[d-1]);
+        const sd=await hkdf(Sec,te.encode('advent2027:salt'),'seed:'+d);
+        const kd=await hkdf(M,sd,'photo:'+d);
+        encs.push(await aesEnc(kd,jpg,te.encode('advent2027:day:'+d)));
+        done(li,true);
+      }catch(e){console.error(e);done(li,false);throw new Error('Не получилось обработать фото дня '+d+'. Попробуй другой файл (JPG/PNG).');}
+      $('#progBar').style.width=Math.round(d/9*100)+'%';
+    }
+    const cfg={v:1,worker,year:2027,days:9,iter,verify,texts:u8ToB64(textsEnc),
+      unlockAt:Array.from({length:9},(_,i)=>new Date(unlockAt(i+1)).toISOString())};
+    const link=site.replace(/\/+$/,'')+'/#k='+b64uEnc(R);
+    const secret={v:1,siteUrl:site,worker,R:b64uEnc(R),S:u8ToHex(Sec),W,iter,greeting:greet,final:fin,createdAt:new Date().toISOString()};
+    const zfiles=[{name:'assets/config.json',data:te.encode(JSON.stringify(cfg,null,2))}];
+    encs.forEach((e,i)=>zfiles.push({name:'assets/day-'+(i+1)+'.enc',data:e}));
+    zfiles.push({name:'link.txt',data:te.encode(link+'\n')});
+    zfiles.push({name:'owner-secret.json',data:te.encode(JSON.stringify(secret,null,2))});
+    zfiles.push({name:'worker.js',data:te.encode(WORKER_SRC)});
+    zfiles.push({name:'instrukciya.txt',data:te.encode(INSTR)});
+    const zipBlob=zip(zfiles);
+    $('#outLink').value=link;$('#outSecret').value=u8ToHex(Sec);
+    $('#dlZip').onclick=()=>dl(zipBlob,'advent-podarok.zip');
+    $('#dlSecret').onclick=()=>dl(new Blob([JSON.stringify(secret,null,2)],{type:'application/json'}),'owner-secret.json');
+    $('#outputs').hidden=false;$('#outputs').scrollIntoView({behavior:'smooth',block:'start'});
+    toastAdm('Подарок собран ✓ Скачай ZIP и заверши шаги 4–5 инструкции.');
+  }catch(e){console.error(e);toastAdm(e.message||'Ошибка сборки.',true);}
+  finally{btn.disabled=false;btn.textContent='Собрать подарок';refresh();}
+});
+
+function copyVal(inp){
+  inp.select();inp.setSelectionRange(0,999999);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(inp.value).then(()=>toastAdm('Скопировано ✓')).catch(()=>{document.execCommand('copy');toastAdm('Скопировано ✓');});
+  }else{document.execCommand('copy');toastAdm('Скопировано ✓');}
+}
+$('#copyLink').addEventListener('click',()=>copyVal($('#outLink')));
+$('#copySecret').addEventListener('click',()=>copyVal($('#outSecret')));
+
+if(/^https?:$/.test(location.protocol))$('#siteUrl').value=location.href.replace(/admin\.html.*$/,'');
+slotInit();meter();refresh();
+</script>
+</body>
+</html>
