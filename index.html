@@ -313,8 +313,6 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
 
 <!-- Вход: конверт -->
 <section id="gate" class="layer">
-  <p class="hello-line">с любовью,</p>
-  <h1>Распакуй свой подарок</h1>
   <div class="env-scene">
     <div class="env-back" aria-hidden="true">
       <div class="env-pocket">
@@ -327,24 +325,24 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
       <div class="env-flap"></div>
     </div>
     <form class="gate-card doily" id="gateForm">
-      <label for="cwInput">Кодовое слово</label>
-      <input type="text" id="cwInput" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="его знает только отправитель">
-      <button class="btn btn-wine" id="gateBtn" type="submit" disabled>Распечатать подарок</button>
-      <label class="remember"><input type="checkbox" id="cwRemember"> Запомнить слово на этом устройстве</label>
+      <label for="cwInput">Кодовая фраза</label>
+      <input type="text" id="cwInput" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="чтобы узнать её, позвони мне">
+      <button class="btn btn-wine" id="gateBtn" type="submit" disabled>Посмотреть, что внутри</button>
+      <label class="remember"><input type="checkbox" id="cwRemember"> Запомнить фразу на этом устройстве</label>
       <p class="gate-err" id="gateErr" role="alert"></p>
     </form>
   </div>
-  <p class="gate-note">Внутри — девять билетов на девять дней тепла. Каждый открывается ровно в полночь по Москве.</p>
+  <p class="gate-note">Как ты можешь заметить, внутри что-то очень секретное, поэтому я постаралась обеспечить максимальную безопасность. Надеюсь, тебе понравится!</p>
 </section>
 
 <!-- Нет ключа -->
 <section id="scrNokey" class="screen layer" hidden>
   <div class="card scallops">
     <h2>Ссылка потеряла свой ключ</h2>
-    <p>Похоже, ссылка пришла не целиком. Попроси отправителя прислать её полностью — вместе с длинным хвостом после знака #. Или вставь полную ссылку сюда:</p>
+    <p>Похоже, ссылка вставлена не целиком. Вставь её полностью — вместе с длинным хвостом после знака #. Или вставь полную сслылку сюда:</p>
     <form id="pasteForm">
       <input type="text" id="pasteInput" placeholder="https://…#k=…" autocomplete="off">
-      <button class="btn btn-wine" type="submit">Открыть подарок</button>
+      <button class="btn btn-wine" type="submit">Посмотреть, что внутри</button>
     </form>
     <p class="err" id="pasteErr"></p>
   </div>
@@ -354,7 +352,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
 <section id="scrNoconfig" class="screen layer" hidden>
   <div class="card scallops">
     <h2>Подарок ещё собирают</h2>
-    <p>Файлы календаря не найдены. Если ты владелец — заверши шаги 3–5 инструкции: собери подарок в мастерской и загрузи папку assets в репозиторий.</p>
+    <p>Файлы календаря не найдены. Если ты владелец - собери подарок в мастерской и загрузи папку assets в репозиторий.</p>
     <button class="btn btn-wine" onclick="location.reload()">Проверить ещё раз</button>
   </div>
 </section>
@@ -362,19 +360,15 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
 <!-- Календарь -->
 <main id="app" class="layer" hidden>
   <header class="topbar">
-    <span class="brand">новогодняя почта</span>
     <button class="btn btn-ghost" id="finaleBtn" hidden><svg><use href="#stud"/></svg> Поздравление</button>
   </header>
   <div class="layout">
-    <div class="corners"><span>новогодняя почта</span><span>2027</span><span>открытка № 001</span></div>
     <div class="banner" id="banner">Нет связи с хранилищем времени — часть окон может быть недоступна. <button id="bannerRetry">Повторить</button></div>
     <section class="hero">
-      <p class="hello-line">с любовью,</p>
-      <h1>Распакуй свой подарок</h1>
+      <h1>Распакуй свой подарок(меня)</h1>
       <svg class="mistle" aria-hidden="true"><use href="#mistle"/></svg>
       <div class="letter doily">
         <p id="greeting"></p>
-        <span class="sign">твой человек</span>
       </div>
       <div class="statusline">
         <span class="pill" id="progress">Распаковано 0 из 9</span>
@@ -383,7 +377,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
     </section>
     <section class="tickets" id="grid" aria-label="Билеты адвент-календаря"></section>
   </div>
-  <footer><span class="script">с любовью · 2027</span>девять билетов · девять дней · один любимый человек</footer>
+  <footer><span class="script">с любовью, Кристина</span></footer>
 </main>
 
 <!-- Закрытое окно -->
@@ -393,7 +387,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
     <button class="x" data-close="locked" aria-label="Закрыть">×</button>
     <div class="lm-main">
       <h2 id="lmTitle">Окно откроется скоро</h2>
-      <p class="sub">в 00:00 по Москве — ни минутой раньше</p>
+      <p class="sub">в 00:00 по Москве</p>
       <div class="count" id="lmCount">—</div>
       <button class="btn btn-wine" data-close="locked">Подожду</button>
     </div>
@@ -424,7 +418,6 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
   <div class="scrim" data-close="fin"></div>
   <canvas id="confetti"></canvas>
   <div class="card doily">
-    <p class="hello-line">с любовью,</p>
     <h2>Подарок распакован полностью</h2>
     <div class="fin-stamps" id="finStamps"></div>
     <p id="finText"></p>
@@ -492,25 +485,13 @@ function closeModal(el){if(!el.classList.contains('open'))return;el.classList.re
   });
 })();
 
-/* декоративный псевдо-QR на билете */
-function qrSvg(d){
-  let s=(d*2654435761)>>>0;
-  const rnd=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};
-  const inFinder=(x,y)=>(x<6&&y<6)||(x>8&&y<6)||(x<6&&y>8);
-  let cells='';
-  const finder=(x,y)=>{cells+='<rect x="'+x+'" y="'+y+'" width="5" height="5" fill="currentColor"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="3" height="3" fill="#f7efe1"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="1" height="1" fill="currentColor"/>';};
-  finder(0,0);finder(10,0);finder(0,10);
-  for(let y=0;y<15;y++)for(let x=0;x<15;x++){if(!inFinder(x,y)&&rnd()>.52)cells+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="currentColor"/>';}
-  return '<svg viewBox="0 0 15 15" aria-hidden="true">'+cells+'</svg>';
-}
-
 async function tryUnlock(W,silent){
   const btn=$('#gateBtn'),err=$('#gateErr');err.textContent='';btn.disabled=true;btn.textContent=silent?'Открываю…':'Проверяю слово…';
   try{
     const M=await masterFrom(S.R,W,S.cfg.iter||600000);
     if(await verifyHex(M,S.R)!==S.cfg.verify){
       lsDel('w');
-      if(!silent){err.textContent='Не то слово. Спроси у того, кто подарил тебе ссылку.';
+      if(!silent){err.textContent='Фраза неверная';
         const c=$('#gateForm');c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),520);}
       return;
     }
@@ -549,17 +530,16 @@ function buildTickets(){
     const b=document.createElement('button');
     b.className='ticket locked';
     b.dataset.day=d;b.style.setProperty('--i',d-1);b.style.setProperty('--tilt',tilts[d-1]+'deg');
-    b.setAttribute('aria-label','Билет '+d+', закрыт');
+    b.setAttribute('aria-label','Открытка '+d+', закрыта');
     b.innerHTML=
       '<span class="t-main">'+
         '<span class="t-motif" aria-hidden="true">'+motifSvg(d)+'</span>'+
         '<span class="t-stamp scallops"><img alt="Фото дня '+d+'" draggable="false"></span>'+
         '<span class="t-text">'+
-          '<span class="t-title">Новогодний<br>билет</span>'+
-          '<span class="t-sub">для самого любимого человека</span>'+
-          '<span class="t-note">день '+d+' · '+d+' января</span>'+
+          '<span class="t-title">Новогодняя<br>открытка</span>'+
+          '<span class="t-note">'+d+' января</span>'+
         '</span>'+
-        '<span class="t-qr" aria-hidden="true">'+qrSvg(d)+'</span>'+
+        '<span class="t-qr" aria-hidden="true">'+'</span>'+
         '<span class="t-used">погашено ✓</span>'+
       '</span>'+
       '<span class="t-tear" aria-hidden="true"></span>'+
@@ -581,7 +561,7 @@ function updateTicket(d){
   t.classList.toggle('loading',rel&&!has&&!S.dayErr[d]);
   const img=t.querySelector('.t-stamp img');
   if(has&&img.getAttribute('src')!==S.photos[d].url)img.src=S.photos[d].url;
-  t.setAttribute('aria-label','Билет '+d+(op?', открыт':has?', можно открыть':', закрыт'));
+  t.setAttribute('aria-label','Открытка '+d+(op?', открыта':has?', можно открыть':', закрыта'));
 }
 function updateAllTickets(){for(let d=1;d<=9;d++)updateTicket(d);}
 function updateProgress(){
@@ -623,7 +603,7 @@ async function syncStatus(){
       }
     }
     updateAllTickets();updateProgress();scheduleNext();tick();
-    newly.forEach(d=>{const t=ticketEl(d);if(t){t.classList.add('just');setTimeout(()=>t.classList.remove('just'),2300);}toast('Билет '+d+' открылся ✦');});
+    newly.forEach(d=>{const t=ticketEl(d);if(t){t.classList.add('just');setTimeout(()=>t.classList.remove('just'),2300);}toast('Открытка '+d+' открылась ✦');});
     maybeFinale();
   }catch(e){console.error(e);$('#banner').classList.add('show');}
 }
@@ -642,7 +622,7 @@ function tick(){
   const now=Date.now()+S.offset,chip=$('#nextChip');
   if(S.status){
     const next=S.status.days.filter(d=>!d.released).sort((a,b)=>a.unlockAt-b.unlockAt)[0];
-    chip.textContent=next?('Билет '+next.day+' через '+fmt(next.unlockAt-now)):'Все билеты открыты ✦';
+    chip.textContent=next?('Открытка '+next.day+' через '+fmt(next.unlockAt-now)):'Все открытки открыты ✦';
   }else chip.textContent='Сверяю время…';
   if(S.lmDay&&$('#lockedModal').classList.contains('open')){
     const st=S.status&&S.status.days.find(x=>x.day===S.lmDay);
@@ -662,7 +642,7 @@ function tear(d){
 }
 function openLocked(d){
   S.lmDay=d;
-  $('#lmTitle').textContent='Билет '+d+' откроется '+d+' января';
+  $('#lmTitle').textContent='Открытка '+d+' откроется '+d+' января';
   $('#lmNum').textContent='№ '+pad2(d);
   openModal($('#lockedModal'));tick();
 }
