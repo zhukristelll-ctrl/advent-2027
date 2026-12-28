@@ -365,7 +365,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
   <div class="layout">
     <div class="banner" id="banner">Нет связи с хранилищем времени — часть окон может быть недоступна. <button id="bannerRetry">Повторить</button></div>
     <section class="hero">
-      <h1>Распакуй свой подарок(меня)</h1>
+      <h1>Распакуй свой подарок (меня) </h1>
       <svg class="mistle" aria-hidden="true"><use href="#mistle"/></svg>
       <div class="letter doily">
         <p id="greeting"></p>
@@ -391,7 +391,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
       <div class="count" id="lmCount">—</div>
       <button class="btn btn-wine" data-close="locked">Подожду</button>
     </div>
-    <div class="lm-stub"><span>КОНТРОЛЬ</span><span id="lmNum">№ 01</span></div>
+    <div class="lm-stub"><span>КОНТРОЛЬ</span></div>
     <span class="notch n-top"></span><span class="notch n-bot"></span>
   </div>
 </div>
@@ -405,7 +405,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
     <button class="lb-nav" id="lbNext" aria-label="Следующее фото">›</button>
     <div class="lb-frame doily"><img id="lbImg" alt=""></div>
     <div class="lb-bar">
-      <span id="lbCap">день 1 · 1 января</span>
+      <span id="lbCap">1 января</span>
       <div class="lb-actions">
         <button class="btn btn-cream" id="lbSave">↓ Сохранить фото</button>
       </div>
@@ -651,7 +651,7 @@ const openList=()=>Object.keys(S.photos).map(Number).sort((a,b)=>a-b);
 function openLightbox(d){
   S.lbDay=d;const p=S.photos[d];
   $('#lbImg').src=p.url;$('#lbImg').alt='Фото дня '+d;
-  $('#lbCap').textContent='день '+d+' · '+d+' января';
+  $('#lbCap').textContent=d+' января';
   const many=openList().length>1;$('#lbPrev').disabled=$('#lbNext').disabled=!many;
   openModal($('#lightbox'));$('#lbClose').focus();
 }
@@ -715,7 +715,7 @@ $('#pasteForm').addEventListener('submit',e=>{
   e.preventDefault();const v=$('#pasteInput').value.trim();let k=null;
   try{k=new URLSearchParams(new URL(v).hash.slice(1)).get('k');}catch(_){const m=v.match(/[#&]k=([A-Za-z0-9_-]+)/);k=m&&m[1];}
   if(k){location.hash='k='+k;location.reload();}
-  else $('#pasteErr').textContent='В этой ссылке нет секретного ключа. Попроси отправителя прислать ссылку целиком.';
+  else $('#pasteErr').textContent='В этой ссылке нет секретного ключа. Попроси меня прислать ссылку целиком.';
 });
 
 /* ---------- снег ---------- */
