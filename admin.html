@@ -13,7 +13,8 @@
 :root{
   --wine:#6f1524;--wine-deep:#57101c;--wine-ink:#430c16;--wine-bright:#8c1f30;
   --paper:#f7efe1;--cream:#f6eddc;--cream-dim:#d9c8b4;--blush:#e9d6cf;
-  --silver:#c9ccd1;--silver-deep:#9aa0a8;--ok:#5f9a6c;--warn:#b97f37;--danger:#b3402e;
+  --silver:#c9ccd1;--silver-deep:#9aa0a8;
+  --ok:#5f9a6c;--warn:#b97f37;--danger:#b3402e;--info:#7d8794;
   --ink:#4a1420;
   --display:'Playfair Display',Georgia,serif;
   --script:'Marck Script','Segoe Script',cursive;
@@ -24,8 +25,9 @@
 [hidden]{display:none!important}
 body{font-family:var(--body);color:var(--cream);min-height:100vh;
   background:radial-gradient(1100px 650px at 50% -18%,rgba(140,31,48,.55),transparent 65%),
+  radial-gradient(900px 600px at 100% 110%,rgba(67,12,22,.75),transparent 60%),
   repeating-linear-gradient(90deg,var(--wine) 0 88px,var(--wine-deep) 88px 176px);background-attachment:fixed;}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:soft-light;
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:soft-light;z-index:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
 ::selection{background:var(--wine-bright);color:var(--cream)}
 ::-webkit-scrollbar{width:11px}
@@ -35,10 +37,24 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;mi
 html{scrollbar-color:var(--cream-dim) var(--wine-ink);scrollbar-width:thin}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--silver);outline-offset:2px}
-.wrap{max-width:780px;margin:0 auto;padding:2.5rem 1.2rem 4rem;position:relative;z-index:1}
+.wrap{max-width:800px;margin:0 auto;padding:2.4rem 1.2rem 4rem;position:relative;z-index:1}
 .hello-line{font-family:var(--script);font-size:1.6rem;color:var(--silver)}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.8rem);margin:.1rem 0 .6rem;color:var(--cream)}
-.lede{color:var(--cream-dim);font-size:.92rem;line-height:1.6;margin-bottom:1.8rem;font-style:italic}
+.lede{color:var(--cream-dim);font-size:.92rem;line-height:1.6;margin-bottom:1.4rem;font-style:italic}
+
+/* живая строка состояния */
+.statebar{position:sticky;top:0;z-index:40;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;
+  padding:.7rem .8rem;margin-bottom:1.4rem;border-radius:12px;background:rgba(67,12,22,.92);backdrop-filter:blur(10px);
+  border:1px solid rgba(201,204,209,.3);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.statebar .lbl{font-family:var(--script);font-size:1.05rem;color:var(--silver);margin-right:.2rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.73rem;padding:.34rem .72rem;border-radius:99px;
+  border:1px solid rgba(201,204,209,.35);background:rgba(13,33,26,.35);color:var(--cream-dim);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--info);flex:none}
+.chip b{font-weight:700;color:var(--cream)}
+.chip.ok{border-color:rgba(95,154,108,.6)}.chip.ok .dot{background:var(--ok)}
+.chip.warn{border-color:rgba(185,127,55,.7)}.chip.warn .dot{background:var(--warn)}
+.chip.warn b{color:#f0cf9a}
+
 .scallops{--r:8px;--d:16px;
   background:
     radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 0 0/var(--d) var(--d) repeat-x,
@@ -47,15 +63,16 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,5vw,2.8rem)
     radial-gradient(circle var(--r) at var(--r) var(--r),var(--paper) 98%,#0000) 100% 0/var(--d) var(--d) repeat-y,
     linear-gradient(var(--paper),var(--paper)) var(--r) var(--r)/calc(100% - var(--d)) calc(100% - var(--d)) no-repeat;}
 .panel{padding:1.9rem 1.6rem 1.6rem;margin-bottom:1.4rem;color:var(--ink);filter:drop-shadow(0 16px 36px rgba(0,0,0,.4))}
-.panel h2{font-family:var(--display);font-weight:900;font-size:1.2rem;color:var(--wine-deep);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.panel h2{font-family:var(--display);font-weight:900;font-size:1.2rem;color:var(--wine-deep);display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.panel .why{font-size:.8rem;color:#8a6a72;line-height:1.5;margin-bottom:.9rem;font-style:italic}
 .step{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(160deg,var(--wine-bright),var(--wine-deep));color:var(--cream);font-family:var(--body);font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
 label.f{display:block;font-size:.78rem;color:#8a6a72;margin:.9rem 0 .35rem;letter-spacing:.05em}
-input[type=text],input[type=url],textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1.5px solid rgba(111,21,36,.5);
+input[type=text],input[type=url],input[type=password],textarea{width:100%;padding:.7rem .9rem;border-radius:10px;border:1.5px solid rgba(111,21,36,.5);
   background:#fff8ea;color:var(--ink);font-size:.92rem;font-family:var(--body);transition:border-color .2s}
 input:focus,textarea:focus{outline:none;border-color:var(--silver-deep)}
 textarea{min-height:110px;resize:vertical;line-height:1.55}
 .mono{font-family:var(--mono);font-size:.8rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:10px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:700;font-family:var(--body);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:10px;padding:.8rem 1.4rem;font-size:.9rem;font-weight:700;font-family:var(--body);transition:transform .2s,box-shadow .2s,background .2s}
 .btn-wine{background:linear-gradient(160deg,var(--wine-bright),var(--wine-deep));color:var(--cream);box-shadow:0 8px 22px rgba(67,12,22,.4)}
 .btn-wine:hover{transform:translateY(-2px)}
 .btn-wine:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -69,10 +86,27 @@ textarea{min-height:110px;resize:vertical;line-height:1.55}
 .meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s;background:var(--danger)}
 .meter i[data-s="2"]{background:var(--warn)}.meter i[data-s="3"]{background:#a3823c}.meter i[data-s="4"]{background:var(--ok)}
 .hint{font-size:.78rem;color:#8a6a72;margin-top:.45rem;line-height:1.5}
+.hint.bad{color:var(--danger)}
+
+/* панель слова */
+.oldword{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .8rem;border-radius:10px;
+  background:#fff8ea;border:1.5px dashed rgba(111,21,36,.45);font-size:.8rem;color:#8a6a72;margin-bottom:.2rem}
+.oldword b{font-family:var(--mono);font-size:.85rem;color:var(--ink);word-break:break-word}
+.impact{list-style:none;margin:1.1rem 0 0;display:grid;gap:.5rem}
+.impact li{display:flex;gap:.6rem;align-items:flex-start;font-size:.83rem;line-height:1.5;padding:.6rem .8rem;border-radius:10px;background:#fff8ea;border:1px solid rgba(111,21,36,.18)}
+.impact .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:700;color:#fff;background:var(--info);margin-top:.1rem}
+.impact li.ok .ic{background:var(--ok)}
+.impact li.warn .ic{background:var(--warn)}
+.impact li b{color:var(--wine-deep)}
+.ack{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;padding:.8rem .9rem;border-radius:10px;
+  background:rgba(217,160,91,.16);border:1.5px dashed rgba(185,127,55,.65);font-size:.84rem;color:#7a4a20;cursor:pointer;line-height:1.5}
+.ack input{accent-color:var(--wine);margin-top:.2rem;flex:none}
+
+/* фото */
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.4rem}
 .slot{position:relative;aspect-ratio:1;border:2px dashed rgba(111,21,36,.5);border-radius:12px;overflow:hidden;cursor:pointer;
-  background:#fff8ea;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-.slot:hover{border-color:var(--wine-deep)}
+  background:#fff8ea;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s,transform .2s}
+.slot:hover{border-color:var(--wine-deep);transform:translateY(-2px)}
 .slot.drag{border-color:var(--silver-deep);background:var(--blush)}
 .slot.has{border-style:solid;border-color:var(--wine-bright)}
 .slot.err{border-color:var(--danger)}
@@ -82,6 +116,16 @@ textarea{min-height:110px;resize:vertical;line-height:1.55}
 .slot .d{position:absolute;left:6px;bottom:6px;z-index:2;font-size:.66rem;padding:.15rem .5rem;border-radius:99px;background:var(--wine-deep);color:var(--cream)}
 .slot .rm{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;border:none;background:var(--wine-deep);color:var(--cream);font-size:.95rem;line-height:1}
 .slot .rm:hover{background:var(--wine-bright)}
+.preview{display:flex;align-items:center;gap:.8rem;margin-top:1.1rem;padding:.7rem .8rem;border:2px solid var(--wine-bright);border-radius:12px;
+  background:repeating-linear-gradient(90deg,var(--paper) 0 22px,var(--blush) 22px 44px)}
+.pv-stamp{width:54px;height:62px;padding:5px;--r:4px;--d:8px;flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.pv-stamp img{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block}
+.pv-empty{width:54px;height:62px;flex:none;border:2px dashed rgba(111,21,36,.45);border-radius:6px;display:grid;place-items:center;font-size:.6rem;color:#8a6a72;text-align:center;line-height:1.2}
+.pv-title{font-family:var(--display);font-weight:900;text-transform:uppercase;color:var(--wine-deep);font-size:.95rem;line-height:1}
+.pv-note{font-family:var(--script);color:var(--wine-bright);font-size:1rem;display:block;margin-top:.2rem}
+.pv-stub{margin-left:auto;writing-mode:vertical-rl;font-family:var(--display);font-weight:900;font-size:.68rem;color:var(--wine-deep);
+  border-left:2px dashed rgba(111,21,36,.5);padding-left:.55rem;letter-spacing:.1em;align-self:stretch;display:flex;align-items:center}
+
 .check{list-style:none;margin:.8rem 0 1rem;font-size:.85rem;color:#8a6a72}
 .check li{padding:.2rem 0}
 .check li.ok{color:var(--ok)}
@@ -93,27 +137,48 @@ textarea{min-height:110px;resize:vertical;line-height:1.55}
 .bar{height:8px;border-radius:99px;background:rgba(111,21,36,.15);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine-bright),var(--wine-deep));transition:width .3s}
 #outputs{border:2px solid var(--wine-bright)}
+.newword{margin:1rem 0;padding:1rem 1.1rem;border-radius:12px;background:linear-gradient(160deg,var(--wine-bright),var(--wine-ink));color:var(--cream)}
+.newword .t{font-family:var(--script);font-size:1.25rem;color:var(--silver)}
+.newword .w{font-family:var(--mono);font-size:1rem;word-break:break-word;display:block;margin:.4rem 0 .8rem}
+.newword .n{font-size:.78rem;color:var(--cream-dim);line-height:1.5;margin-top:.7rem}
 .warn{list-style:none;font-size:.82rem;color:#7a4a20;line-height:1.6;margin:1rem 0;padding:.9rem 1rem;border-radius:12px;background:rgba(217,160,91,.16);border:1.5px dashed rgba(185,127,55,.6)}
-.importrow{margin-bottom:1.6rem;padding:.9rem 1.1rem;border:1.5px dashed rgba(201,204,209,.5);border-radius:12px;font-size:.83rem;color:var(--cream-dim);background:rgba(67,12,22,.4)}
+.next{list-style:none;font-size:.85rem;line-height:1.7;margin:.4rem 0 1rem;color:var(--ink)}
+.next li{display:flex;gap:.55rem;align-items:flex-start;padding:.15rem 0}
+.next .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--wine-deep);color:var(--cream);font-size:.68rem;font-weight:700;display:grid;place-items:center;margin-top:.2rem}
+.importrow{margin-bottom:1.4rem;padding:.9rem 1.1rem;border:1.5px dashed rgba(201,204,209,.5);border-radius:12px;font-size:.83rem;color:var(--cream-dim);background:rgba(67,12,22,.45);line-height:1.6}
 .importrow label{color:var(--silver);text-decoration:underline;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:99;padding:.7rem 1.2rem;border-radius:99px;
-  background:var(--cream);color:var(--wine-deep);border:1.5px solid var(--wine-bright);font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
+  background:var(--cream);color:var(--wine-deep);border:1.5px solid var(--wine-bright);font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;display:flex;align-items:center;gap:.5rem}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast.bad{border-color:var(--danger);color:var(--danger)}
+#toast button{background:var(--wine-deep);color:var(--cream);border:none;border-radius:99px;padding:.28rem .8rem;font-size:.75rem;font-weight:700}
 footer{margin-top:2.5rem;text-align:center;font-size:.8rem;color:var(--cream-dim)}
 footer .script{font-family:var(--script);font-size:1.3rem;color:var(--silver);display:block;margin-bottom:.3rem}
-@media (max-width:520px){.slots{gap:.5rem}.panel{padding:1.6rem 1.1rem 1.3rem}}
+@media (max-width:520px){
+  .slots{gap:.5rem}.panel{padding:1.6rem 1.1rem 1.3rem}
+  .statebar{gap:.35rem;padding:.6rem}.chip{font-size:.68rem;padding:.3rem .6rem}
+  .pv-stub{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="hello-line">секретная страница,</p>
   <h1>Мастерская подарка</h1>
-  <p class="lede">Здесь ты собираешь открытку-адвент: фото шифруются прямо в твоём браузере, наружу уходят только нечитаемые файлы. Эта страница не содержит секретов — без твоих фото и секретного файла она бесполезна.</p>
+  <p class="lede">Фото шифруются прямо в твоём браузере, наружу уходят только нечитаемые файлы. Эта страница не содержит секретов — без твоих фото и секретного файла она бесполезна.</p>
+
+  <div class="statebar" id="stateBar">
+    <span class="lbl">сейчас:</span>
+    <span class="chip" id="chipLink"><span class="dot"></span>Ссылка: <b>новая</b></span>
+    <span class="chip" id="chipWorker"><span class="dot"></span>Воркер: <b>новый секрет</b></span>
+    <span class="chip" id="chipWord"><span class="dot"></span>Слово: <b>новое</b></span>
+  </div>
 
   <div class="importrow">
-    Уже собирала подарок и хочешь заменить фото или тексты?
-    <label for="importFile">Загрузи owner-secret.json</label> — ссылка и кодовое слово останутся прежними.
+    Чтобы поменять <b>кодовое слово</b>, фото или тексты у уже собранного подарка —
+    <label for="importFile">загрузи owner-secret.json</label>.
+    Ссылка и секрет воркера останутся прежними, а слово возьмётся из поля ниже: правишь его — значит меняешь.
     <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
 
@@ -131,9 +196,27 @@ footer .script{font-family:var(--script);font-size:1.3rem;color:var(--silver);di
 
   <section class="panel scallops">
     <h2><span class="step">2</span> Кодовое слово</h2>
-    <input type="text" id="cw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например: снегирь на ветке рябины">
+    <p class="why">Слово не хранится в ссылке — оно живёт только у получателя. Меняешь его здесь, и старое перестаёт работать сразу после загрузки новых файлов.</p>
+
+    <div class="oldword" id="oldWordRow" hidden>
+      <span>Действующее слово:</span><b id="oldWord">••••••</b>
+      <button class="btn btn-ghost btn-sm" id="revertWord" type="button">Вернуть прежнее</button>
+    </div>
+
+    <label class="f" for="cw" id="cwLabel">Кодовое слово</label>
+    <div class="row">
+      <input type="password" id="cw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например: снегирь на ветке рябины" style="flex:1;min-width:220px">
+      <button class="btn btn-ghost btn-sm" id="toggleReveal" type="button">Показать</button>
+    </div>
     <div class="meter"><i id="cwMeterBar" data-s="0"></i></div>
     <p class="hint" id="cwHint">Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.</p>
+
+    <ul class="impact" id="impact"></ul>
+
+    <label class="ack" id="ackWrap" hidden>
+      <input type="checkbox" id="ack">
+      <span>Я сообщу получателю <b>новое слово</b> отдельно от ссылки — голосом или в другом мессенджере. Без нового слова он не откроет подарок.</span>
+    </label>
   </section>
 
   <section class="panel scallops">
@@ -146,9 +229,18 @@ footer .script{font-family:var(--script);font-size:1.3rem;color:var(--silver);di
 
   <section class="panel scallops">
     <h2><span class="step">4</span> Девять фотографий</h2>
-    <p class="hint" style="margin:0 0 .6rem">Нажми на окошко или перетащи фото. День 1 откроется 1 января, день 9 — 9 января. Фото автоматически сжимаются и шифруются.</p>
+    <p class="why">Фото не хранятся в секретном файле, поэтому при любой пересборке их нужно выбрать заново — можно те же самые. День 1 откроется 1 января, день 9 — 9 января.</p>
     <div class="slots" id="slots"></div>
     <p class="msg" id="slotMsg"></p>
+    <div class="preview">
+      <span class="pv-empty" id="pvEmpty">фото<br>дня 1</span>
+      <span class="pv-stamp scallops" id="pvStamp" hidden><img id="pvImg" alt="Предпросмотр фото дня 1"></span>
+      <span>
+        <span class="pv-title">Новогодний билет</span>
+        <span class="pv-note">день 1 · 1 января</span>
+      </span>
+      <span class="pv-stub">КОНТРОЛЬ № 01</span>
+    </div>
   </section>
 
   <section class="panel scallops">
@@ -163,14 +255,28 @@ footer .script{font-family:var(--script);font-size:1.3rem;color:var(--silver);di
 
   <section class="panel scallops" id="outputs" hidden>
     <h2>🎁 Подарок собран</h2>
-    <label class="f">Ссылка для получателя (в ней — секрет, не сокращай и не публикуй)</label>
+
+    <div class="newword" id="newWordCard" hidden>
+      <span class="t">новое кодовое слово,</span>
+      <span class="w" id="outNewWord"></span>
+      <button class="btn btn-cream btn-sm" id="copyNewWord" style="background:var(--cream);color:var(--wine-deep)">Копировать слово</button>
+      <p class="n">Сообщи его получателю отдельно от ссылки. Старое слово больше не откроет подарок.</p>
+    </div>
+
+    <label class="f">Что сделать дальше</label>
+    <ul class="next" id="nextSteps"></ul>
+
+    <label class="f">Ссылка для получателя</label>
     <div class="row"><input type="text" id="outLink" class="mono" readonly style="flex:1;min-width:220px"><button class="btn btn-ghost btn-sm" id="copyLink">Копировать</button></div>
-    <label class="f">SEED_SECRET — вставь в настройки воркера (шаг 4 инструкции), заменив временные нули</label>
+
+    <label class="f" id="secretLabel">SEED_SECRET</label>
     <div class="row"><input type="text" id="outSecret" class="mono" readonly style="flex:1;min-width:220px"><button class="btn btn-ghost btn-sm" id="copySecret">Копировать</button></div>
+    <p class="msg" id="secretNote"></p>
+
     <ul class="warn">
       <li>⚠ link.txt и owner-secret.json из ZIP — секретные. НЕ загружай их в репозиторий, храни отдельно.</li>
-      <li>⚠ В репозиторий идёт только папка assets (и worker.js для порядка).</li>
-      <li>⚠ Кодовое слово сообщи получателю голосом или в другом мессенджере — не вместе со ссылкой.</li>
+      <li>⚠ В репозиторий идёт только папка assets — целиком, со всеми девятью файлами .enc.</li>
+      <li>⚠ Не прогоняй ссылку через сокращатели: они увидят секрет в хвосте.</li>
     </ul>
     <div class="row">
       <button class="btn btn-wine" id="dlZip">↓ Скачать ZIP для сайта</button>
@@ -264,10 +370,16 @@ function dl(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
-let toastT=null;
-function toastAdm(msg,bad){
-  const t=$('#toast');t.textContent=msg;t.classList.toggle('bad',!!bad);t.classList.add('show');
-  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),4200);
+let toastT=null,toastAction=null;
+function toastAdm(msg,bad,action){
+  const t=$('#toast');t.textContent=msg;t.classList.toggle('bad',!!bad);
+  if(action){
+    const b=document.createElement('button');b.type='button';b.textContent=action.label;
+    b.addEventListener('click',()=>{action.fn();t.classList.remove('show');});
+    t.appendChild(b);toastAction=b;
+  }else toastAction=null;
+  t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),action?7000:4200);
 }
 function normUrl(v){
   try{const u=new URL(v.trim());if(!/^https?:$/.test(u.protocol))return null;
@@ -332,44 +444,76 @@ export default {
 const INSTR=`АДВЕНТ-КАЛЕНДАРЬ «РАСПАКУЙ СВОЙ ПОДАРОК» — ИНСТРУКЦИЯ
 =====================================================
 
+ПЕРВАЯ СБОРКА
+-------------
 ШАГ 1. GitHub: создай публичный репозиторий (например advent-2027).
-Загрузи в него index.html и admin.html (Add file → Upload files).
+Загрузи в него index.html (Add file → Upload files).
 Settings → Pages → Source: Deploy from a branch → Branch: main, папка / (root) → Save.
 Через минуту сайт откроется по адресу https://ИМЯ.github.io/advent-2027/
 
-ШАГ 2. Cloudflare: зайди на dash.cloudflare.com (бесплатная регистрация) →
-Workers & Pages → Create → Worker → имя advent-time → Deploy → Edit code:
-удали пример, вставь worker.js из этого ZIP → Deploy.
+ШАГ 2. Cloudflare: dash.cloudflare.com (бесплатно) → Workers & Pages → Create → Worker →
+имя advent-time → Deploy → Edit code: удали пример, вставь worker.js из ZIP → Deploy.
 Settings → Variables and Secrets → Add → тип Secret, имя SEED_SECRET,
-значение — 64 нуля (временно). Скопируй адрес воркера (https://advent-time.ИМЯ.workers.dev).
+значение — 64 нуля (временно). Скопируй адрес воркера.
 
-ШАГ 3. Открой https://ИМЯ.github.io/advent-2027/admin.html
-Вставь адрес сайта и адрес воркера, придумай кодовое слово (3+ слов),
-проверь тексты, выбери 9 фото → «Собрать подарок».
+ШАГ 3. Открой мастерскую (admin.html), вставь адрес сайта и адрес воркера,
+придумай кодовое слово (3+ слов), проверь тексты, выбери 9 фото → «Собрать подарок».
 
-ШАГ 4. Скопируй SEED_SECRET из результата сборки → Cloudflare → Settings →
-Variables and Secrets → измени значение секрета SEED_SECRET на него → Deploy.
+ШАГ 4. Скопируй SEED_SECRET из результата → Cloudflare → Settings →
+Variables and Secrets → замени значение секрета SEED_SECRET → Deploy.
 
-ШАГ 5. Скачай ZIP, распакуй. В репозиторий GitHub загрузи ТОЛЬКО папку assets
-(Add file → Upload files, перетащи папку assets целиком). Дождись обновления Pages (~1 мин).
+ШАГ 5. Скачай ZIP, распакуй. В репозиторий загрузи ТОЛЬКО папку assets целиком.
+Дождись обновления Pages (~1 мин).
 
-ШАГ 6. Проверка: открой ссылку из link.txt в режиме инкогнито, введи кодовое слово.
-До 1 января все билеты закрыты с обратным отсчётом — это правильно.
+ШАГ 6. Проверь ссылку из link.txt в инкогнито: введи кодовое слово.
+До 1 января все билеты закрыты с отсчётом — это правильно.
 
 ШАГ 7. Отправь ссылку получателю. Кодовое слово — голосом или в другом мессенджере.
 
-ВАЖНО:
-— link.txt и owner-secret.json СЕКРЕТНЫЕ: не загружай их в репозиторий, храни отдельно.
+
+СМЕНА КОДОВОГО СЛОВА (ссылка не меняется)
+-----------------------------------------
+1. Открой мастерскую и загрузи owner-secret.json.
+   Ссылка (R) и секрет воркера (S) подтянутся из файла и останутся прежними.
+2. В поле «Кодовое слово» впиши НОВУЮ фразу. Слово берётся из поля, а не из файла.
+3. Выбери 9 фото заново (можно те же самые) — они не хранятся в секретном файле.
+4. Поставь галочку «сообщу получателю новое слово» и нажми «Собрать подарок».
+5. Загрузи в репозиторий ВСЮ папку assets: config.json и все 9 файлов .enc.
+   Ключи фото зависят от слова, поэтому меняются все файлы, не только config.
+6. Воркер и SEED_SECRET трогать НЕ нужно. Ссылку пересылать НЕ нужно.
+7. Сообщи получателю новое слово отдельно от ссылки.
+   Старое слово перестанет работать; если он сохранял его на устройстве,
+   оно сбросится само и он введёт новое. Открытые билеты и прогресс сохранятся.
+8. Сохрани новый owner-secret.json вместо старого.
+
+
+СМЕНА ФОТО ИЛИ ТЕКСТОВ
+----------------------
+То же самое, но слово можно оставить прежним: загрузи owner-secret.json,
+поменяй фото/тексты, собери, загрузи всю папку assets. Ссылка и слово не меняются.
+
+СМЕНА ДИЗАЙНА
+-------------
+Замени index.html в репозитории. Мастерская, assets и воркер не затрагиваются.
+
+
+ВАЖНО
+-----
+— link.txt и owner-secret.json СЕКРЕТНЫЕ: не загружай их в репозиторий.
 — Не прогоняй ссылку через сокращатели — они увидят секрет.
 — Публичный репозиторий безопасен: фото лежат зашифрованными (AES-256-GCM).
-— Чтобы заменить фото/тексты позже: открой admin.html, загрузи owner-secret.json,
-  выбери фото заново, собери, загрузи новые файлы assets в репозиторий. Ссылка не изменится.
 — После 9 января календарь остаётся открытым навсегда.
 `;
 
 const files9=new Array(9).fill(null);
+const slotEls=[];
 let imported=null;
+let revealed=false;
+let lastRemoved=null;
 
+function wordChanged(){
+  return !!imported && normW($('#cw').value)!==normW(imported.W||'');
+}
 function slotInit(){
   const wrap=$('#slots');
   for(let d=1;d<=9;d++){
@@ -384,42 +528,110 @@ function slotInit(){
       if(!f)return;
       if(!/^image\//.test(f.type)){el.classList.add('err');$('#slotMsg').textContent='День '+d+': нужен файл-картинка (JPG/PNG).';$('#slotMsg').className='msg bad';return;}
       files9[d-1]=f;img.src=URL.createObjectURL(f);img.hidden=false;ph.hidden=true;rm.hidden=false;
-      el.classList.add('has');el.classList.remove('err');$('#slotMsg').textContent='';refresh();
+      el.classList.add('has');el.classList.remove('err');$('#slotMsg').textContent='';
+      if(d===1)updatePreview();
+      refresh();
     }
     el.addEventListener('click',e=>{if(e.target!==rm)inp.click();});
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
     inp.addEventListener('change',()=>setFile(inp.files[0]));
-    rm.addEventListener('click',e=>{e.stopPropagation();files9[d-1]=null;img.hidden=true;img.removeAttribute('src');ph.hidden=false;rm.hidden=true;el.classList.remove('has');inp.value='';refresh();});
+    rm.addEventListener('click',e=>{
+      e.stopPropagation();
+      const prev=files9[d-1];if(!prev)return;
+      lastRemoved={day:d,file:prev};
+      files9[d-1]=null;img.hidden=true;img.removeAttribute('src');ph.hidden=false;rm.hidden=true;
+      el.classList.remove('has');inp.value='';
+      if(d===1)updatePreview();
+      refresh();
+      toastAdm('Фото дня '+d+' убрано.',false,{label:'Вернуть',fn:()=>setFile(lastRemoved.file)});
+    });
     el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag');});
     el.addEventListener('dragleave',()=>el.classList.remove('drag'));
     el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag');setFile(e.dataTransfer.files[0]);});
-    wrap.appendChild(el);
+    wrap.appendChild(el);slotEls.push(el);
   }
 }
+function updatePreview(){
+  const f=files9[0];
+  if(f){$('#pvImg').src=URL.createObjectURL(f);$('#pvStamp').hidden=false;$('#pvEmpty').hidden=true;}
+  else{$('#pvStamp').hidden=true;$('#pvEmpty').hidden=false;}
+}
+const WEAK=['люблю','любовь','новыйгод','сновымгодом','пароль','password','qwerty','12345','адвент','подарок'];
 function strength(w){
   const words=w.trim().split(/\s+/).filter(Boolean).length,len=w.trim().length;
-  let score=0;
-  if(len>=4)score=1;
-  if(len>=8&&words>=2)score=2;
-  if(words>=3&&len>=12)score=3;
-  if(words>=4&&len>=18)score=4;
-  return score;
+  let s=0;
+  if(len>=4)s=1;
+  if(len>=8&&words>=2)s=2;
+  if(words>=3&&len>=12)s=3;
+  if(words>=4&&len>=18)s=4;
+  return s;
 }
 function meter(){
-  const s=strength($('#cw').value),bar=$('#cwMeterBar');
+  const raw=$('#cw').value,s=strength(raw),bar=$('#cwMeterBar');
   bar.style.width=(s/4*100)+'%';bar.dataset.s=s;
-  $('#cwHint').textContent=['Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.',
-    'Слабое: добавь ещё пару слов.','Среднее: лучше 3+ слова.','Хорошее кодовое слово.','Отличное кодовое слово.'][s];
+  const compact=normW(raw).replace(/[^a-zа-яё0-9]/g,'');
+  const obvious=WEAK.some(x=>compact.includes(x))&&raw.trim().split(/\s+/).filter(Boolean).length<3;
+  const hint=$('#cwHint');
+  hint.classList.toggle('bad',obvious);
+  hint.textContent=obvious
+    ? 'Слишком угадываемо: такое слово подберут первым. Возьми неочевидную фразу из 3+ слов.'
+    : ['Лучше всего — фраза из 3+ слов, которую легко сказать голосом. Регистр и лишние пробелы не важны.',
+       'Слабое: добавь ещё пару слов.','Среднее: лучше 3+ слова.','Хорошее кодовое слово.','Отличное кодовое слово.'][s];
+}
+function updateWordUI(){
+  const has=!!imported;
+  $('#oldWordRow').hidden=!has;
+  $('#revertWord').hidden=!has;
+  $('#cwLabel').textContent=has?'Новое кодовое слово (можно оставить прежним)':'Кодовое слово';
+  if(has)$('#oldWord').textContent=revealed?(imported.W||''):'•'.repeat(Math.min(24,(imported.W||'').length||6));
+  $('#cw').type=revealed?'text':'password';
+  $('#toggleReveal').textContent=revealed?'Скрыть':'Показать';
+  const changed=wordChanged();
+  $('#ackWrap').hidden=!changed;
+  if(!changed)$('#ack').checked=false;
+}
+function updateStateBar(){
+  const has=!!imported,changed=wordChanged();
+  const set=(el,cls,html)=>{el.className='chip '+cls;el.innerHTML='<span class="dot"></span>'+html;};
+  set($('#chipLink'),has?'ok':'warn','Ссылка: <b>'+(has?'прежняя':'новая')+'</b>');
+  set($('#chipWorker'),has?'ok':'warn','Воркер: <b>'+(has?'без изменений':'новый секрет')+'</b>');
+  set($('#chipWord'),changed?'warn':(has?'ok':'warn'),'Слово: <b>'+(changed?'меняется':(has?'прежнее':'новое'))+'</b>');
+}
+function updateImpact(){
+  const has=!!imported,changed=wordChanged();
+  const rows=[
+    has
+      ? ['ok','✓','<b>Ссылка останется прежней.</b> Пересылать получателю ничего не нужно — секрет ссылки берётся из файла.']
+      : ['warn','!','<b>Ссылка будет новой.</b> Её нужно отправить получателю: без хвоста после # подарок не откроется.'],
+    has
+      ? ['ok','✓','<b>Воркер и SEED_SECRET менять не нужно.</b> Ключ времени берётся из файла, Cloudflare не трогаем.']
+      : ['warn','!','<b>Нужно задать SEED_SECRET в Cloudflare</b> — значение появится после сборки.'],
+    changed
+      ? ['warn','!','<b>Кодовое слово будет заменено.</b> Старое перестанет работать сразу после загрузки новых файлов. Сообщи новое отдельно от ссылки.']
+      : ['ok','✓','<b>Кодовое слово остаётся прежним.</b> Получатель продолжит входить как раньше.'],
+    ['info','i','<b>Загрузи в репозиторий всю папку assets целиком</b> — config.json и все 9 файлов .enc.'+(changed?' Ключи фото зависят от слова, поэтому меняются все файлы, а не только config.':'')]
+  ];
+  if(changed)rows.push(['ok','✓','<b>Прогресс получателя сохранится.</b> Открытые билеты останутся открытыми, а запомненное старое слово сбросится само — он введёт новое.']);
+  $('#impact').innerHTML=rows.map(([c,i,t])=>'<li class="'+c+'"><span class="ic">'+i+'</span><span>'+t+'</span></li>').join('');
 }
 function refresh(){
   const site=normUrl($('#siteUrl').value),worker=normUrl($('#workerUrl').value),
     w=$('#cw').value.trim(),n=files9.filter(Boolean).length,
-    g=$('#greet').value.trim(),f=$('#final').value.trim();
+    g=$('#greet').value.trim(),f=$('#final').value.trim(),
+    changed=wordChanged(),ackOk=!changed||$('#ack').checked;
   const items=[[!!site,'Адрес сайта'],[!!worker,'Хранилище времени'],[w.length>=4,'Кодовое слово (от 4 символов)'],[!!g&&!!f,'Оба текста'],[n===9,'Фото: '+n+' из 9']];
+  if(changed)items.push([ackOk,'Подтверждение: сообщу новое слово получателю']);
   $('#genChecklist').innerHTML=items.map(([ok,t])=>'<li class="'+(ok?'ok':'')+'">'+(ok?'✓':'○')+' '+t+'</li>').join('');
   $('#genBtn').disabled=!items.every(i=>i[0]);
+  updateWordUI();updateStateBar();updateImpact();
 }
 ['siteUrl','workerUrl','cw','greet','final'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='cw')meter();refresh();}));
+$('#ack').addEventListener('change',refresh);
+$('#toggleReveal').addEventListener('click',()=>{revealed=!revealed;updateWordUI();});
+$('#revertWord').addEventListener('click',()=>{
+  if(!imported)return;
+  $('#cw').value=imported.W||'';meter();refresh();toastAdm('Прежнее слово возвращено.');
+});
 
 $('#testWorker').addEventListener('click',async()=>{
   const u=normUrl($('#workerUrl').value),m=$('#testMsg');
@@ -427,7 +639,7 @@ $('#testWorker').addEventListener('click',async()=>{
   m.textContent='Проверяю…';m.className='msg';
   try{
     const r=await fetch(u+'/status',{cache:'no-store'});const j=await r.json();
-    m.textContent=j.secretSet?'На связи ✓ Секрет задан.':'На связи ✓, но SEED_SECRET ещё не задан или временный (шаг 4).';
+    m.textContent=j.secretSet?'На связи ✓ Секрет задан.':'На связи ✓, но SEED_SECRET ещё не задан или временный.';
     m.className='msg ok';
   }catch(e){m.textContent='Не отвечает. Проверь адрес и что воркер задеплоен.';m.className='msg bad';}
 });
@@ -444,7 +656,7 @@ $('#importFile').addEventListener('change',async e=>{
     if(j.greeting)$('#greet').value=j.greeting;
     if(j.final)$('#final').value=j.final;
     meter();refresh();
-    toastAdm('Настройки загружены. Выбери 9 фото заново — ссылка и слово останутся прежними.');
+    toastAdm('Подарок загружен. Правишь слово в поле — значит меняешь его; ссылка останется прежней.');
   }catch(_){toastAdm('Это не секретный файл владельца.',true);}
   e.target.value='';
 });
@@ -452,7 +664,8 @@ $('#importFile').addEventListener('change',async e=>{
 $('#genBtn').addEventListener('click',async()=>{
   const site=normUrl($('#siteUrl').value),worker=normUrl($('#workerUrl').value),
     W=$('#cw').value,greet=$('#greet').value.trim(),fin=$('#final').value.trim();
-  if(!site||!worker||W.trim().length<4||files9.some(f=>!f)||!greet||!fin){refresh();return;}
+  const changed=wordChanged();
+  if(!site||!worker||W.trim().length<4||files9.some(f=>!f)||!greet||!fin||(changed&&!$('#ack').checked)){refresh();return;}
   const btn=$('#genBtn');btn.disabled=true;btn.textContent='Собираю подарок…';
   $('#progress').hidden=false;$('#progBar').style.width='0';
   const list=$('#progList');list.innerHTML='';
@@ -462,7 +675,7 @@ $('#genBtn').addEventListener('click',async()=>{
     const R=imported?b64uDec(imported.R):crypto.getRandomValues(new Uint8Array(32));
     const Sec=imported?hexToU8(imported.S):crypto.getRandomValues(new Uint8Array(32));
     const iter=600000;
-    const rKeys=row('Готовлю ключи и кодовое слово');
+    const rKeys=row(changed?'Меняю кодовое слово и пересчитываю ключи':'Готовлю ключи и кодовое слово');
     const M=await masterFrom(R,W,iter);
     const verify=await verifyHex(M,R);
     const kt=await hkdf(M,R,'texts');
@@ -491,26 +704,49 @@ $('#genBtn').addEventListener('click',async()=>{
     zfiles.push({name:'worker.js',data:te.encode(WORKER_SRC)});
     zfiles.push({name:'instrukciya.txt',data:te.encode(INSTR)});
     const zipBlob=zip(zfiles);
+    const hadImport=!!imported;
     $('#outLink').value=link;$('#outSecret').value=u8ToHex(Sec);
+    $('#newWordCard').hidden=!changed;
+    $('#outNewWord').textContent=W;
+    $('#secretLabel').textContent=hadImport?'SEED_SECRET (не изменился)':'SEED_SECRET — вставь в настройки воркера';
+    $('#secretNote').textContent=hadImport?'Это тот же секрет, что уже стоит в Cloudflare. Менять его не нужно.':'Задай его в Cloudflare: Settings → Variables and Secrets → SEED_SECRET, затем Deploy.';
+    $('#secretNote').className='msg '+(hadImport?'ok':'');
+    const steps=hadImport
+      ? [changed?'Загрузи в репозиторий <b>всю папку assets</b> из ZIP: config.json и все 9 файлов .enc.':'Загрузи в репозиторий <b>всю папку assets</b> из ZIP, заменив старые файлы.',
+         'Подожди 1–2 минуты, пока GitHub Pages обновится.',
+         changed?'Сообщи получателю <b>новое кодовое слово</b> — голосом или в другом мессенджере.':'Ничего сообщать не нужно: ссылка и слово прежние.',
+         'Воркер, SEED_SECRET и index.html не трогай. Сохрани новый owner-secret.json вместо старого.']
+      : ['Задай <b>SEED_SECRET</b> в Cloudflare и нажми Deploy.',
+         'Загрузи в репозиторий <b>папку assets</b> из ZIP целиком.',
+         'Проверь ссылку из link.txt в инкогнито: введи кодовое слово, билеты должны быть закрыты до 1 января.',
+         'Отправь ссылку получателю, а кодовое слово — отдельно от неё.'];
+    $('#nextSteps').innerHTML=steps.map((t,i)=>'<li><span class="n">'+(i+1)+'</span><span>'+t+'</span></li>').join('');
     $('#dlZip').onclick=()=>dl(zipBlob,'advent-podarok.zip');
     $('#dlSecret').onclick=()=>dl(new Blob([JSON.stringify(secret,null,2)],{type:'application/json'}),'owner-secret.json');
+    imported=secret;
+    meter();refresh();
     $('#outputs').hidden=false;$('#outputs').scrollIntoView({behavior:'smooth',block:'start'});
-    toastAdm('Подарок собран ✓ Скачай ZIP и заверши шаги 4–5 инструкции.');
+    toastAdm(changed?'Готово ✓ Слово заменено, ссылка прежняя. Загрузи всю папку assets.':'Подарок собран ✓ Скачай ZIP и загрузи папку assets.');
   }catch(e){console.error(e);toastAdm(e.message||'Ошибка сборки.',true);}
   finally{btn.disabled=false;btn.textContent='Собрать подарок';refresh();}
 });
 
-function copyVal(inp){
-  inp.select();inp.setSelectionRange(0,999999);
+function copyText(value,label){
+  const ta=document.createElement('textarea');
+  ta.value=value;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,999999);
+  const fallback=()=>{try{document.execCommand('copy');toastAdm(label+' — скопировано ✓');}catch(_){toastAdm('Не удалось скопировать. Выдели и скопируй вручную.',true);}};
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(inp.value).then(()=>toastAdm('Скопировано ✓')).catch(()=>{document.execCommand('copy');toastAdm('Скопировано ✓');});
-  }else{document.execCommand('copy');toastAdm('Скопировано ✓');}
+    navigator.clipboard.writeText(value).then(()=>toastAdm(label+' — скопировано ✓')).catch(fallback);
+  }else fallback();
+  ta.remove();
 }
-$('#copyLink').addEventListener('click',()=>copyVal($('#outLink')));
-$('#copySecret').addEventListener('click',()=>copyVal($('#outSecret')));
+$('#copyLink').addEventListener('click',()=>copyText($('#outLink').value,'Ссылка'));
+$('#copySecret').addEventListener('click',()=>copyText($('#outSecret').value,'SEED_SECRET'));
+$('#copyNewWord').addEventListener('click',()=>copyText($('#outNewWord').textContent,'Новое слово'));
 
 if(/^https?:$/.test(location.protocol))$('#siteUrl').value=location.href.replace(/admin\.html.*$/,'');
-slotInit();meter();refresh();
+slotInit();updatePreview();meter();refresh();
 </script>
 </body>
 </html>
