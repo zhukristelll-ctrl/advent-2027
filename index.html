@@ -327,7 +327,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
     <form class="gate-card doily" id="gateForm">
       <label for="cwInput">Кодовая фраза</label>
       <input type="text" id="cwInput" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="чтобы узнать её, позвони мне">
-      <button class="btn btn-wine" id="gateBtn" type="submit" disabled>Посмотреть, что внутри</button>
+      <button class="btn btn-wine" id="gateBtn" type="submit" disabled>Распаковать подарок</button>
       <label class="remember"><input type="checkbox" id="cwRemember"> Запомнить фразу на этом устройстве</label>
       <p class="gate-err" id="gateErr" role="alert"></p>
     </form>
@@ -339,7 +339,7 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
 <section id="scrNokey" class="screen layer" hidden>
   <div class="card scallops">
     <h2>Ссылка потеряла свой ключ</h2>
-    <p>Похоже, ссылка вставлена не целиком. Вставь её полностью — вместе с длинным хвостом после знака #. Или вставь полную сслылку сюда:</p>
+    <p>Похоже, ссылка вставлена не целиком. Вставь её полностью — вместе с ключом после знака #</p>
     <form id="pasteForm">
       <input type="text" id="pasteInput" placeholder="https://…#k=…" autocomplete="off">
       <button class="btn btn-wine" type="submit">Посмотреть, что внутри</button>
@@ -359,7 +359,6 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
 
 <!-- Календарь -->
 <main id="app" class="layer" hidden>
-  <header class="topbar">
     <button class="btn btn-ghost" id="finaleBtn" hidden><svg><use href="#stud"/></svg> Поздравление</button>
   </header>
   <div class="layout">
@@ -392,7 +391,6 @@ footer .script{display:block;font-size:1.3rem;color:var(--silver);letter-spacing
       <button class="btn btn-wine" data-close="locked">Подожду</button>
     </div>
     <div class="lm-stub"><span>КОНТРОЛЬ</span></div>
-    <span class="notch n-top"></span><span class="notch n-bot"></span>
   </div>
 </div>
 
